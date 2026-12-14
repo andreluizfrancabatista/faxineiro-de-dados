@@ -1,0 +1,28 @@
+{
+  "titulo": "O manifesto da Albatroz",
+  "resumo": "A cargueira chegou. O manifesto veio com nomes de coluna de outro século.",
+  "falas": [
+    {
+      "quem": "ravi",
+      "expressao": "neutro",
+      "texto": "A Albatroz trouxe as peças para o escudo. O manifesto tem \"Qtd. Enviada (cópia)\". Cópia de quê? Por quê?"
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Renomear o que importa e jogar fora o que sobra. snake_case, sem acento."
+    }
+  ],
+  "objetivo": "Renomeie as colunas úteis e remova as inúteis ou redundantes.",
+  "regras": [
+    "Colunas finais, nesta ordem: codigo_item, descricao, qtd_enviada, massa_kg.",
+    "Nave (sempre a mesma), Campo Reservado (vazio) e a cópia da quantidade devem sair.",
+    "Não altere os valores."
+  ],
+  "dicas": [
+    "df.columns mostra os nomes exatos.",
+    "rename(columns={...}) troca os nomes.",
+    "drop(columns=[...]) remove as colunas que sobram."
+  ],
+  "conclusao": "Manifesto integrado. As peças do escudo estão catalogadas e prontas para a instalação."
+}

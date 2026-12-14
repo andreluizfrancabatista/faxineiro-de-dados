@@ -1,0 +1,32 @@
+{
+  "id": "vega3-11",
+  "narrativa": "vega3",
+  "numero": 11,
+  "tipo": "limpeza",
+  "conteudo": "colunas",
+  "arquivo": "manifesto_carga.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"manifesto_carga.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "11.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "figurinhas": [
+    "vega3-21",
+    "vega3-22"
+  ],
+  "brilhante": "vega3-b11"
+}

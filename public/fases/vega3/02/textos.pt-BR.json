@@ -1,0 +1,33 @@
+{
+  "titulo": "O almoxarifado",
+  "resumo": "Quanta comida tem na colônia? E quanto dela não tem data de validade?",
+  "falas": [
+    {
+      "quem": "ravi",
+      "expressao": "neutro",
+      "texto": "Kai, a comandante quer saber se aguentamos até a próxima nave de suprimento. Eu normalizei o estoque. Não prometi que estava limpo."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Vamos ver o que o estoque conta antes de qualquer decisão."
+    }
+  ],
+  "objetivo": "Explore estoque.csv e responda às perguntas nas variáveis.",
+  "regras": [
+    "Cada linha é um lote de um item.",
+    "validade vazia: o lote chegou sem etiqueta."
+  ],
+  "perguntas": {
+    "itens": "Quantos lotes há no estoque?",
+    "sem_validade": "Quantos lotes estão sem validade?",
+    "categoria_mais_comum": "Qual categoria tem mais lotes?",
+    "quantidade_maxima": "Qual é a maior quantidade registrada num único lote?"
+  },
+  "dicas": [
+    "Use shape, info() e describe() para ter o panorama.",
+    "isna().sum() para os vazios, value_counts() para as categorias.",
+    "max() na coluna de quantidade."
+  ],
+  "conclusao": "Estoque mapeado. Notícia boa: tem café. Notícia ruim: alguns lotes sem validade estão quase no fim."
+}

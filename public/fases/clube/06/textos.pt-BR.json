@@ -1,0 +1,31 @@
+{
+  "titulo": "Bilheteria em reais (e em texto)",
+  "resumo": "\"R$ 1.234,50\" é dinheiro para você. Para o pandas, é só texto.",
+  "falas": [
+    {
+      "quem": "celeste",
+      "expressao": "neutro",
+      "texto": "Preciso da receita total da temporada para negociar com o patrocinador. A planilha soma zero."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Cifrão, ponto de milhar, vírgula decimal, espaços. E o pandas ainda leu \"1.315\" como um vírgula três."
+    }
+  ],
+  "objetivo": "Converta ingressos para inteiro e preco e receita para decimal (float).",
+  "regras": [
+    "Os números estão no formato brasileiro: ponto separa milhar, vírgula separa decimais.",
+    "receita \"-\" significa jogo de portões fechados: receita 0.",
+    "ingressos deve ser int; preco e receita, float em reais (sem o \"R$\")."
+  ],
+  "dicas": [
+    "Olhe df.dtypes: o que deveria ser número está como texto (str). E ingressos virou float com valores estranhos.",
+    "pd.read_csv(\"bilheteria.csv\", dtype=str) lê tudo como texto, sem o pandas adivinhar. Depois use .str.replace e .str.strip.",
+    "Ordem que funciona: tirar \"R$\", strip, trocar \"-\" por \"0\", remover os pontos, trocar a vírgula por ponto e astype(float)."
+  ],
+  "mensagens": {
+    "milhar": "{n} valores de ingressos não batem. O ponto em \"1.315\" é separador de milhar: são mil trezentos e quinze ingressos, não 1,315."
+  },
+  "conclusao": "Receita somada. O patrocinador viu o número e renovou. O uniforme novo tem até nome nas costas."
+}

@@ -1,0 +1,43 @@
+verificacao,modulo,status
+1,Módulo 4,ALERTA
+2,mod-5,OK
+3,Módulo 2,Nominal
+4,mod-1,alerta
+5,M5,ok
+6,Módulo 2,ATENÇÃO
+7,M2,Nominal
+8,M3,Ok 
+9,m4,Ok 
+10,M2,OK
+11,m1,FALHA
+12,m6,nominal
+13,MÓDULO 6 ,FALHA
+14,mod-3,alerta
+15,MÓDULO 5 ,nominal
+16,MÓDULO 1 ,Nominal
+17,MÓDULO 4 ,Ok 
+18,modulo 01,ATENÇÃO
+19,mod-4,Ok 
+20,MÓDULO 4 ,atenção
+21,m3,OK
+22,mod-6,ATENÇÃO
+23,MÓDULO 6 ,atenção
+24,M3,ok
+25,mod-3,nominal
+26,modulo 06,atenção
+27,MÓDULO 6 ,alerta
+28,M4,ok
+29,mod-6,nominal
+30,Módulo 5,atenção
+31,m4,OK
+32,MÓDULO 1 ,OK
+33,M1,OK
+34,Módulo 2,Ok 
+35,modulo 05,nominal
+36,Módulo 4,Nominal
+37,M2,Nominal
+38,m4,Ok 
+39,modulo 06,Ok 
+40,M1,atenção
+41,m3,atenção
+42,mod-6,ok

@@ -1,0 +1,54 @@
+{
+  "id": "clube-10",
+  "narrativa": "clube",
+  "numero": 10,
+  "tipo": "limpeza",
+  "conteudo": "outliers",
+  "arquivo": "scout.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"scout.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "10.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "faixa",
+      "coluna": "idade",
+      "min": 16,
+      "max": 45
+    },
+    {
+      "tipo": "regra",
+      "expressao": "gols > finalizacoes",
+      "rotulo": "gols maiores que as finalizações"
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "minutos",
+      "min": 0,
+      "max": 120
+    },
+    {
+      "tipo": "linhas"
+    }
+  ],
+  "figurinhas": [
+    "clube-19",
+    "clube-20"
+  ],
+  "brilhante": "clube-b10"
+}

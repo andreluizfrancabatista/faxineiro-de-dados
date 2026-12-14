@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Pyodide: baixado por tools/baixar_pyodide.py (build do Docker ou npm run pyodide)
+public/pyodide/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

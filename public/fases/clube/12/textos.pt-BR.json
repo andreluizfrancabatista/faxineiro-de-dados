@@ -1,0 +1,35 @@
+{
+  "titulo": "A final",
+  "resumo": "Um reforço para a final. Os relatórios dos olheiros são um festival de sujeira.",
+  "falas": [
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "Final da Copa do Planalto, contra o Ipê Roxo. Posso inscrever um reforço. Os olheiros mandaram isto."
+    },
+    {
+      "quem": "celeste",
+      "expressao": "neutro",
+      "texto": "E o dinheiro é curto. Preciso saber o salário pedido de cada um, em número."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Duplicatas, datas misturadas, R$, vírgulas, posições abreviadas, idade de 330 anos. Tudo junto. Sem roteiro."
+    }
+  ],
+  "objetivo": "Entregue a tabela de reforços limpa. Desta vez não há passo a passo: só as regras.",
+  "regras": [
+    "Colunas finais, nesta ordem: nome, posicao, idade, data_avaliacao, nota_tecnica, salario_pedido. clube_atual não interessa.",
+    "Um atleta pode ter sido avaliado mais de uma vez: vale a ÚLTIMA avaliação do arquivo (uma linha por nome).",
+    "posicao: goleiro, zagueiro, meia ou atacante, em minúsculas (GOL, ZAG, MEI e ATA são abreviações).",
+    "data_avaliacao: datetime (dia antes do mês). nota_tecnica e salario_pedido: float.",
+    "Remova atletas sem nota, com nota fora de 0 a 10 ou com idade fora de 16 a 45."
+  ],
+  "dicas": [
+    "Comece pelos nomes das colunas: df.columns tem espaços e acentos. Depois cuide de uma regra por vez e confira com info().",
+    "Revise as fases anteriores: drop_duplicates com keep, to_datetime com format=\"mixed\", str.replace para R$ e vírgula, replace com dicionário.",
+    "Teste cada regra separadamente com describe() e value_counts() antes de juntar tudo."
+  ],
+  "conclusao": "Reforço escolhido com dados limpos. O resto é com o time."
+}

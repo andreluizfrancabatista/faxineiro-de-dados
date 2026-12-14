@@ -1,0 +1,28 @@
+{
+  "titulo": "Alface, ALFACE e \" alface \"",
+  "resumo": "A estufa tem seis culturas. A planilha jura que tem dezenove.",
+  "falas": [
+    {
+      "quem": "ravi",
+      "expressao": "neutro",
+      "texto": "Contei dezenove culturas no relatório. Eu só plantei seis. Será que alguma coisa brotou sozinha?"
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Brotaram maiúsculas e espaços. Vou padronizar."
+    }
+  ],
+  "objetivo": "Padronize as colunas de texto da estufa.",
+  "regras": [
+    "cultura: só minúsculas, sem espaços nas pontas.",
+    "responsavel: sem espaços nas pontas e sem espaços repetidos entre as palavras.",
+    "Não mude a capitalização dos nomes."
+  ],
+  "dicas": [
+    "value_counts() na coluna cultura mostra as variações.",
+    "Encadeie: .str.strip().str.lower().",
+    "Espaços repetidos: .str.replace(r\"\\s+\", \" \", regex=True)."
+  ],
+  "conclusao": "Seis culturas, como plantado. O relatório da estufa enfim cabe numa tela."
+}

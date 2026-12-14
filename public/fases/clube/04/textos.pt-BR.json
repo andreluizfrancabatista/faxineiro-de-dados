@@ -1,0 +1,35 @@
+{
+  "titulo": "A balança do goleiro",
+  "resumo": "A balança quebrou em algumas semanas. Preencher, marcar ou remover?",
+  "falas": [
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "O Paredão, nosso goleiro, está pesado. Ou não. A balança quebrou umas semanas."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Aqui não tem resposta única. Tem escolhas, e cada uma conta uma história diferente."
+    }
+  ],
+  "objetivo": "Trate os pesos ausentes do goleiro. Escolha uma estratégia defensável; o jogo comenta a consequência da sua escolha.",
+  "regras": [
+    "Os dados estão em ordem de semana: mantenha essa ordem.",
+    "A comissão quer ver a TENDÊNCIA do peso ao longo da temporada.",
+    "Opções aceitas: preencher com o valor da semana anterior; manter o vazio e criar a coluna booleana peso_ausente (True onde não houve pesagem); ou remover as semanas sem pesagem.",
+    "Não mude as outras colunas."
+  ],
+  "dicas": [
+    "Peso muda pouco de uma semana para a outra. ffill() repete o último valor conhecido.",
+    "Marcar é honesto: df[\"peso_ausente\"] = df[\"peso_kg\"].isna() guarda a informação sem inventar números.",
+    "Remover também vale (dropna com subset), mas você perde a carga de treino daquelas semanas."
+  ],
+  "comentarios": {
+    "anterior": "Você repetiu o peso da semana anterior. Para uma medida que muda devagar, é uma estimativa razoável, mas lembre que são números estimados, não medidos.",
+    "marcar": "Você manteve o vazio e marcou onde ele estava. Nada foi inventado, e quem analisar depois sabe exatamente o que falta. É a opção mais transparente.",
+    "remover": "Você removeu as semanas sem pesagem. A série fica só com medidas reais, mas a carga de treino daquelas semanas se perdeu junto.",
+    "media": "A média da temporada apaga a tendência: o goleiro vem ganhando peso, e a média coloca um valor do meio da temporada em semanas do fim. Escolha outra estratégia."
+  },
+  "conclusao": "Com a tendência à vista, o Paredão ganhou uma dieta e perdeu dois quilos. A bola agradece."
+}

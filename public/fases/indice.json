@@ -1,0 +1,601 @@
+{
+ "versao": 1,
+ "narrativas": [
+  {
+   "id": "clube",
+   "protagonista": "clube-protagonista",
+   "personagens": [
+    "clube-protagonista",
+    "valdir",
+    "tonhao",
+    "celeste"
+   ],
+   "capa": "assets/capas/album-clube.png",
+   "fundos": {
+    "fase": "assets/fundos/clube-fase.png",
+    "final": "assets/fundos/clube-final.png"
+   },
+   "textura": "assets/ui/textura-pagina-clube.png",
+   "fases": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "figurinhas": [
+    {
+     "id": "clube-01",
+     "fase": "01",
+     "tipo": "normal",
+     "numero": 1
+    },
+    {
+     "id": "clube-02",
+     "fase": "01",
+     "tipo": "normal",
+     "numero": 2
+    },
+    {
+     "id": "clube-03",
+     "fase": "02",
+     "tipo": "normal",
+     "numero": 3
+    },
+    {
+     "id": "clube-04",
+     "fase": "02",
+     "tipo": "normal",
+     "numero": 4
+    },
+    {
+     "id": "clube-05",
+     "fase": "03",
+     "tipo": "normal",
+     "numero": 5
+    },
+    {
+     "id": "clube-06",
+     "fase": "03",
+     "tipo": "normal",
+     "numero": 6
+    },
+    {
+     "id": "clube-07",
+     "fase": "04",
+     "tipo": "normal",
+     "numero": 7
+    },
+    {
+     "id": "clube-08",
+     "fase": "04",
+     "tipo": "normal",
+     "numero": 8
+    },
+    {
+     "id": "clube-09",
+     "fase": "05",
+     "tipo": "normal",
+     "numero": 9
+    },
+    {
+     "id": "clube-10",
+     "fase": "05",
+     "tipo": "normal",
+     "numero": 10
+    },
+    {
+     "id": "clube-11",
+     "fase": "06",
+     "tipo": "normal",
+     "numero": 11
+    },
+    {
+     "id": "clube-12",
+     "fase": "06",
+     "tipo": "normal",
+     "numero": 12
+    },
+    {
+     "id": "clube-13",
+     "fase": "07",
+     "tipo": "normal",
+     "numero": 13
+    },
+    {
+     "id": "clube-14",
+     "fase": "07",
+     "tipo": "normal",
+     "numero": 14
+    },
+    {
+     "id": "clube-15",
+     "fase": "08",
+     "tipo": "normal",
+     "numero": 15
+    },
+    {
+     "id": "clube-16",
+     "fase": "08",
+     "tipo": "normal",
+     "numero": 16
+    },
+    {
+     "id": "clube-17",
+     "fase": "09",
+     "tipo": "normal",
+     "numero": 17
+    },
+    {
+     "id": "clube-18",
+     "fase": "09",
+     "tipo": "normal",
+     "numero": 18
+    },
+    {
+     "id": "clube-19",
+     "fase": "10",
+     "tipo": "normal",
+     "numero": 19
+    },
+    {
+     "id": "clube-20",
+     "fase": "10",
+     "tipo": "normal",
+     "numero": 20
+    },
+    {
+     "id": "clube-21",
+     "fase": "11",
+     "tipo": "normal",
+     "numero": 21
+    },
+    {
+     "id": "clube-22",
+     "fase": "11",
+     "tipo": "normal",
+     "numero": 22
+    },
+    {
+     "id": "clube-23",
+     "fase": "12",
+     "tipo": "normal",
+     "numero": 23
+    },
+    {
+     "id": "clube-24",
+     "fase": "12",
+     "tipo": "normal",
+     "numero": 24
+    },
+    {
+     "id": "clube-b01",
+     "fase": "01",
+     "tipo": "brilhante",
+     "numero": 25
+    },
+    {
+     "id": "clube-b02",
+     "fase": "02",
+     "tipo": "brilhante",
+     "numero": 26
+    },
+    {
+     "id": "clube-b03",
+     "fase": "03",
+     "tipo": "brilhante",
+     "numero": 27
+    },
+    {
+     "id": "clube-b04",
+     "fase": "04",
+     "tipo": "brilhante",
+     "numero": 28
+    },
+    {
+     "id": "clube-b05",
+     "fase": "05",
+     "tipo": "brilhante",
+     "numero": 29
+    },
+    {
+     "id": "clube-b06",
+     "fase": "06",
+     "tipo": "brilhante",
+     "numero": 30
+    },
+    {
+     "id": "clube-b07",
+     "fase": "07",
+     "tipo": "brilhante",
+     "numero": 31
+    },
+    {
+     "id": "clube-b08",
+     "fase": "08",
+     "tipo": "brilhante",
+     "numero": 32
+    },
+    {
+     "id": "clube-b09",
+     "fase": "09",
+     "tipo": "brilhante",
+     "numero": 33
+    },
+    {
+     "id": "clube-b10",
+     "fase": "10",
+     "tipo": "brilhante",
+     "numero": 34
+    },
+    {
+     "id": "clube-b11",
+     "fase": "11",
+     "tipo": "brilhante",
+     "numero": 35
+    },
+    {
+     "id": "clube-b12",
+     "fase": "12",
+     "tipo": "brilhante",
+     "numero": 36
+    }
+   ],
+   "paginas": [
+    [
+     "clube-01",
+     "clube-02",
+     "clube-b01",
+     "clube-03",
+     "clube-04",
+     "clube-b02"
+    ],
+    [
+     "clube-05",
+     "clube-06",
+     "clube-b03",
+     "clube-07",
+     "clube-08",
+     "clube-b04"
+    ],
+    [
+     "clube-09",
+     "clube-10",
+     "clube-b05",
+     "clube-11",
+     "clube-12",
+     "clube-b06"
+    ],
+    [
+     "clube-13",
+     "clube-14",
+     "clube-b07",
+     "clube-15",
+     "clube-16",
+     "clube-b08"
+    ],
+    [
+     "clube-17",
+     "clube-18",
+     "clube-b09",
+     "clube-19",
+     "clube-20",
+     "clube-b10"
+    ],
+    [
+     "clube-21",
+     "clube-22",
+     "clube-b11",
+     "clube-23",
+     "clube-24",
+     "clube-b12"
+    ]
+   ]
+  },
+  {
+   "id": "vega3",
+   "protagonista": "vega3-protagonista",
+   "personagens": [
+    "vega3-protagonista",
+    "ravi",
+    "orbi",
+    "nadir"
+   ],
+   "capa": "assets/capas/album-vega3.png",
+   "fundos": {
+    "fase": "assets/fundos/vega3-fase.png",
+    "final": "assets/fundos/vega3-final.png"
+   },
+   "textura": "assets/ui/textura-pagina-vega3.png",
+   "fases": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "figurinhas": [
+    {
+     "id": "vega3-01",
+     "fase": "01",
+     "tipo": "normal",
+     "numero": 1
+    },
+    {
+     "id": "vega3-02",
+     "fase": "01",
+     "tipo": "normal",
+     "numero": 2
+    },
+    {
+     "id": "vega3-03",
+     "fase": "02",
+     "tipo": "normal",
+     "numero": 3
+    },
+    {
+     "id": "vega3-04",
+     "fase": "02",
+     "tipo": "normal",
+     "numero": 4
+    },
+    {
+     "id": "vega3-05",
+     "fase": "03",
+     "tipo": "normal",
+     "numero": 5
+    },
+    {
+     "id": "vega3-06",
+     "fase": "03",
+     "tipo": "normal",
+     "numero": 6
+    },
+    {
+     "id": "vega3-07",
+     "fase": "04",
+     "tipo": "normal",
+     "numero": 7
+    },
+    {
+     "id": "vega3-08",
+     "fase": "04",
+     "tipo": "normal",
+     "numero": 8
+    },
+    {
+     "id": "vega3-09",
+     "fase": "05",
+     "tipo": "normal",
+     "numero": 9
+    },
+    {
+     "id": "vega3-10",
+     "fase": "05",
+     "tipo": "normal",
+     "numero": 10
+    },
+    {
+     "id": "vega3-11",
+     "fase": "06",
+     "tipo": "normal",
+     "numero": 11
+    },
+    {
+     "id": "vega3-12",
+     "fase": "06",
+     "tipo": "normal",
+     "numero": 12
+    },
+    {
+     "id": "vega3-13",
+     "fase": "07",
+     "tipo": "normal",
+     "numero": 13
+    },
+    {
+     "id": "vega3-14",
+     "fase": "07",
+     "tipo": "normal",
+     "numero": 14
+    },
+    {
+     "id": "vega3-15",
+     "fase": "08",
+     "tipo": "normal",
+     "numero": 15
+    },
+    {
+     "id": "vega3-16",
+     "fase": "08",
+     "tipo": "normal",
+     "numero": 16
+    },
+    {
+     "id": "vega3-17",
+     "fase": "09",
+     "tipo": "normal",
+     "numero": 17
+    },
+    {
+     "id": "vega3-18",
+     "fase": "09",
+     "tipo": "normal",
+     "numero": 18
+    },
+    {
+     "id": "vega3-19",
+     "fase": "10",
+     "tipo": "normal",
+     "numero": 19
+    },
+    {
+     "id": "vega3-20",
+     "fase": "10",
+     "tipo": "normal",
+     "numero": 20
+    },
+    {
+     "id": "vega3-21",
+     "fase": "11",
+     "tipo": "normal",
+     "numero": 21
+    },
+    {
+     "id": "vega3-22",
+     "fase": "11",
+     "tipo": "normal",
+     "numero": 22
+    },
+    {
+     "id": "vega3-23",
+     "fase": "12",
+     "tipo": "normal",
+     "numero": 23
+    },
+    {
+     "id": "vega3-24",
+     "fase": "12",
+     "tipo": "normal",
+     "numero": 24
+    },
+    {
+     "id": "vega3-b01",
+     "fase": "01",
+     "tipo": "brilhante",
+     "numero": 25
+    },
+    {
+     "id": "vega3-b02",
+     "fase": "02",
+     "tipo": "brilhante",
+     "numero": 26
+    },
+    {
+     "id": "vega3-b03",
+     "fase": "03",
+     "tipo": "brilhante",
+     "numero": 27
+    },
+    {
+     "id": "vega3-b04",
+     "fase": "04",
+     "tipo": "brilhante",
+     "numero": 28
+    },
+    {
+     "id": "vega3-b05",
+     "fase": "05",
+     "tipo": "brilhante",
+     "numero": 29
+    },
+    {
+     "id": "vega3-b06",
+     "fase": "06",
+     "tipo": "brilhante",
+     "numero": 30
+    },
+    {
+     "id": "vega3-b07",
+     "fase": "07",
+     "tipo": "brilhante",
+     "numero": 31
+    },
+    {
+     "id": "vega3-b08",
+     "fase": "08",
+     "tipo": "brilhante",
+     "numero": 32
+    },
+    {
+     "id": "vega3-b09",
+     "fase": "09",
+     "tipo": "brilhante",
+     "numero": 33
+    },
+    {
+     "id": "vega3-b10",
+     "fase": "10",
+     "tipo": "brilhante",
+     "numero": 34
+    },
+    {
+     "id": "vega3-b11",
+     "fase": "11",
+     "tipo": "brilhante",
+     "numero": 35
+    },
+    {
+     "id": "vega3-b12",
+     "fase": "12",
+     "tipo": "brilhante",
+     "numero": 36
+    }
+   ],
+   "paginas": [
+    [
+     "vega3-01",
+     "vega3-02",
+     "vega3-b01",
+     "vega3-03",
+     "vega3-04",
+     "vega3-b02"
+    ],
+    [
+     "vega3-05",
+     "vega3-06",
+     "vega3-b03",
+     "vega3-07",
+     "vega3-08",
+     "vega3-b04"
+    ],
+    [
+     "vega3-09",
+     "vega3-10",
+     "vega3-b05",
+     "vega3-11",
+     "vega3-12",
+     "vega3-b06"
+    ],
+    [
+     "vega3-13",
+     "vega3-14",
+     "vega3-b07",
+     "vega3-15",
+     "vega3-16",
+     "vega3-b08"
+    ],
+    [
+     "vega3-17",
+     "vega3-18",
+     "vega3-b09",
+     "vega3-19",
+     "vega3-20",
+     "vega3-b10"
+    ],
+    [
+     "vega3-21",
+     "vega3-22",
+     "vega3-b11",
+     "vega3-23",
+     "vega3-24",
+     "vega3-b12"
+    ]
+   ]
+  }
+ ]
+}

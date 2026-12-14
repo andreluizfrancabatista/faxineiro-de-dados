@@ -1,0 +1,49 @@
+{
+  "id": "vega3-07",
+  "narrativa": "vega3",
+  "numero": 7,
+  "tipo": "limpeza",
+  "conteudo": "tipos-datas",
+  "arquivo": "telemetria.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"telemetria.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "07.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "dtype",
+      "coluna": "recebido_em",
+      "esperado": "datetime"
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "recebido_em",
+      "mensagem": "nat_demais"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "recebido_em",
+      "mensagem": "dia_mes"
+    }
+  ],
+  "figurinhas": [
+    "vega3-13",
+    "vega3-14"
+  ],
+  "brilhante": "vega3-b07"
+}

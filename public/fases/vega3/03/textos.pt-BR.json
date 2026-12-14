@@ -1,0 +1,31 @@
+{
+  "titulo": "A estufa esquecida",
+  "resumo": "Colheitas sem canteiro e pesagens que ninguém anotou.",
+  "falas": [
+    {
+      "quem": "ravi",
+      "expressao": "neutro",
+      "texto": "A estufa produz. A gente só não sabe quanto, nem onde."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Sem canteiro, a colheita não ajuda a planejar o plantio. Sem massa, dá para estimar."
+    }
+  ],
+  "objetivo": "Remova as colheitas sem canteiro e preencha as massas vazias com a mediana.",
+  "regras": [
+    "Linha sem canteiro: remova.",
+    "massa_kg vazia: preencha com a mediana da coluna, calculada DEPOIS de remover as linhas sem canteiro.",
+    "canteiro deve terminar como inteiro (int)."
+  ],
+  "dicas": [
+    "dropna(subset=[\"canteiro\"]) remove só as linhas sem canteiro.",
+    "fillna(df[\"massa_kg\"].median()) preenche com a mediana.",
+    "canteiro virou float por causa dos NaN. Depois de removê-los, astype(int)."
+  ],
+  "mensagens": {
+    "mediana_errada": "Os valores de massa_kg não batem ({n} diferentes). A mediana foi calculada depois de remover as colheitas sem canteiro?"
+  },
+  "conclusao": "Plano de plantio refeito: mais espinafre, menos rabanete. A tripulação comemorou em silêncio."
+}

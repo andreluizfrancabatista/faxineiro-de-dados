@@ -1,0 +1,28 @@
+{
+  "titulo": "O relatório da federação",
+  "resumo": "Colunas com acento, ponto, parênteses e até uma cópia de si mesma.",
+  "falas": [
+    {
+      "quem": "celeste",
+      "expressao": "neutro",
+      "texto": "A federação mandou o relatório de inscrições para a reta final. Precisamos devolver no padrão do nosso sistema."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "\"Nº Camisa\" e \"Observações (uso interno)\" não são nomes de coluna, são armadilhas. Vamos de snake_case."
+    }
+  ],
+  "objetivo": "Renomeie as colunas úteis e remova as inúteis ou redundantes.",
+  "regras": [
+    "Colunas finais, nesta ordem: nome_atleta, data_nascimento, numero_camisa, posicao.",
+    "Clube (sempre o mesmo), Observações (uso interno), Idade (calc.) e a cópia do nome devem sair.",
+    "Não altere os valores."
+  ],
+  "dicas": [
+    "df.columns mostra os nomes exatos, com acentos e pontos. Copie de lá.",
+    "rename(columns={\"Nome do Atleta\": \"nome_atleta\", ...}) troca os nomes.",
+    "drop(columns=[...]) remove colunas. Ou selecione só as que ficam: df[[\"nome_atleta\", ...]]."
+  ],
+  "conclusao": "Inscrições entregues no prazo. O Tamanduá está oficialmente na reta final, e na zona de classificação."
+}

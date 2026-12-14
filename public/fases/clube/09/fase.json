@@ -1,0 +1,42 @@
+{
+  "id": "clube-09",
+  "narrativa": "clube",
+  "numero": 9,
+  "tipo": "limpeza",
+  "conteudo": "categorias",
+  "arquivo": "gols_sofridos.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"gols_sofridos.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "09.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "categorias",
+      "coluna": "adversario"
+    },
+    {
+      "tipo": "categorias",
+      "coluna": "competicao"
+    }
+  ],
+  "figurinhas": [
+    "clube-17",
+    "clube-18"
+  ],
+  "brilhante": "clube-b09"
+}

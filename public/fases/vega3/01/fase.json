@@ -1,0 +1,38 @@
+{
+  "id": "vega3-01",
+  "narrativa": "vega3",
+  "numero": 1,
+  "tipo": "perguntas",
+  "conteudo": "exploracao",
+  "arquivo": "sensores.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "respostas": [
+    {
+      "variavel": "total_leituras"
+    },
+    {
+      "variavel": "leituras_sem_valor"
+    },
+    {
+      "variavel": "modulo_mais_leituras"
+    },
+    {
+      "variavel": "sensores_distintos"
+    }
+  ],
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"sensores.csv\")\nprint(df.head())\n\n# guarde cada resposta na variável indicada\ntotal_leituras = None\nleituras_sem_valor = None\nmodulo_mais_leituras = None\nsensores_distintos = None\n",
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "01.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "figurinhas": [
+    "vega3-01",
+    "vega3-02"
+  ],
+  "brilhante": "vega3-b01"
+}

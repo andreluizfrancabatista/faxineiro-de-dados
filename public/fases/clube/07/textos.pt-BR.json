@@ -1,0 +1,32 @@
+{
+  "titulo": "Quatro jeitos de escrever uma data",
+  "resumo": "15/03, 2026-03-22, 29-03-2026, 05.04.2026. E \"a definir\".",
+  "falas": [
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "Marquei treino pesado no dia de jogo. De novo. O calendário mente."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "O calendário não mente, ele só fala quatro dialetos. Vou ensinar o pandas a entender todos."
+    }
+  ],
+  "objetivo": "Converta data_jogo para datetime.",
+  "regras": [
+    "Datas com barra, hífen ou ponto vêm no padrão brasileiro: dia antes do mês.",
+    "As datas no formato aaaa-mm-dd também são válidas.",
+    "Jogos \"a definir\" devem ficar sem data (NaT), sem remover a linha."
+  ],
+  "dicas": [
+    "pd.to_datetime converte textos em datas. Sem mais nada, ele tenta adivinhar o formato a partir da primeira linha.",
+    "errors=\"coerce\" transforma o que não é data em NaT. dayfirst=True avisa que o dia vem antes do mês.",
+    "Com formatos misturados, use format=\"mixed\": cada valor é interpretado separadamente."
+  ],
+  "mensagens": {
+    "nat_demais": "data_jogo tem {n_df} datas vazias (NaT), mas só {n_esp} jogos estão \"a definir\". Algumas datas válidas viraram NaT: o pandas não entendeu todos os formatos.",
+    "dia_mes": "{n} datas não batem. Será que o dia e o mês foram trocados (05/04 virou 4 de maio)?"
+  },
+  "conclusao": "Calendário certo, treino leve na véspera. O Tamanduá venceu descansado pela primeira vez no ano."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "clube-01",
+  "narrativa": "clube",
+  "numero": 1,
+  "tipo": "perguntas",
+  "conteudo": "exploracao",
+  "arquivo": "elenco.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "respostas": [
+    {
+      "variavel": "total_atletas"
+    },
+    {
+      "variavel": "sem_posicao"
+    },
+    {
+      "variavel": "altura_mediana"
+    },
+    {
+      "variavel": "posicao_mais_comum"
+    }
+  ],
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"elenco.csv\")\nprint(df.head())\n\n# guarde cada resposta na variável indicada\ntotal_atletas = None\nsem_posicao = None\naltura_mediana = None\nposicao_mais_comum = None\n",
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "01.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "figurinhas": [
+    "clube-01",
+    "clube-02"
+  ],
+  "brilhante": "clube-b01"
+}

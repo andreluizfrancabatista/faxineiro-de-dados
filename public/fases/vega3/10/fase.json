@@ -1,0 +1,53 @@
+{
+  "id": "vega3-10",
+  "narrativa": "vega3",
+  "numero": 10,
+  "tipo": "limpeza",
+  "conteudo": "outliers",
+  "arquivo": "sensores_habitat.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"sensores_habitat.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "10.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "regra",
+      "expressao": "temperatura_c < -273.15",
+      "rotulo": "temperatura abaixo do zero absoluto"
+    },
+    {
+      "tipo": "regra",
+      "expressao": "pressao_kpa < 0",
+      "rotulo": "pressão negativa"
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "oxigenio_pct",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "tipo": "linhas"
+    }
+  ],
+  "figurinhas": [
+    "vega3-19",
+    "vega3-20"
+  ],
+  "brilhante": "vega3-b10"
+}

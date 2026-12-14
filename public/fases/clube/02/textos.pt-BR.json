@@ -1,0 +1,33 @@
+{
+  "titulo": "Súmulas da temporada passada",
+  "resumo": "Jogando em casa o time faz mais gols? E por que tem súmula sem árbitro?",
+  "falas": [
+    {
+      "quem": "tonhao",
+      "expressao": "neutro",
+      "texto": "Capitão Tonhão aqui. O professor diz que em casa a gente rende mais. Eu acho que é lenda."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "As súmulas da Copa passada podem responder. Mas primeiro: o que tem nelas, e o que falta?"
+    }
+  ],
+  "objetivo": "Explore sumulas.csv e responda às perguntas nas variáveis.",
+  "regras": [
+    "Cada linha é uma partida da Copa do Planalto do ano passado.",
+    "Árbitro vazio: a súmula chegou sem o nome do árbitro."
+  ],
+  "perguntas": {
+    "jogos": "Quantas partidas há no arquivo?",
+    "media_gols_mandante": "Qual é a média de gols do time mandante?",
+    "jogos_sem_arbitro": "Em quantas partidas falta o nome do árbitro?",
+    "colunas_com_ausentes": "Quantas colunas têm pelo menos um valor ausente?"
+  },
+  "dicas": [
+    "df.describe() resume as colunas numéricas: média, mínimo, máximo e quartis.",
+    "df.isna().sum() devolve uma Series com os vazios de cada coluna.",
+    "Compare essa Series com zero e some: (df.isna().sum() > 0).sum()."
+  ],
+  "conclusao": "Média de gols em casa conferida. Tonhão perdeu a discussão, mas ganhou uma estatística."
+}

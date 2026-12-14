@@ -1,0 +1,28 @@
+{
+  "titulo": "Quilowatts por extenso",
+  "resumo": "\"1.315,4 kWh\" não soma. E a bateria vem com porcentagem colada.",
+  "falas": [
+    {
+      "quem": "ravi",
+      "expressao": "neutro",
+      "texto": "Preciso saber se a geração solar cobre o consumo. Os medidores escrevem números como se fossem cartas de amor."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Unidade, vírgula decimal, ponto de milhar, espaços e um \"%\". Texto disfarçado de número."
+    }
+  ],
+  "objetivo": "Converta consumo e geracao_solar para float (em kWh) e bateria para int (em %).",
+  "regras": [
+    "Formato brasileiro: ponto separa milhar, vírgula separa decimais.",
+    "A unidade aparece como \"kWh\" ou \"kwh\", com ou sem espaço.",
+    "bateria: só o número, sem o \"%\"."
+  ],
+  "dicas": [
+    "dtypes mostra que as três colunas são texto. Métodos .str ajudam a limpar.",
+    "Remova a unidade (str.lower() antes ajuda), depois strip.",
+    "Tire os pontos de milhar, troque a vírgula por ponto e use astype(float)."
+  ],
+  "conclusao": "Balanço de energia fechado: o módulo M4 gastava o dobro. Era a cafeteira do Ravi."
+}

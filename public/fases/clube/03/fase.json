@@ -1,0 +1,55 @@
+{
+  "id": "clube-03",
+  "narrativa": "clube",
+  "numero": 3,
+  "tipo": "limpeza",
+  "conteudo": "ausentes",
+  "arquivo": "treino_gps.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"treino_gps.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "03.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "nulos",
+      "coluna": "atleta_id"
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "distancia_km"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "atleta_id",
+      "esperado": "int"
+    },
+    {
+      "tipo": "linhas"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "distancia_km",
+      "mensagem": "mediana_errada"
+    }
+  ],
+  "figurinhas": [
+    "clube-05",
+    "clube-06"
+  ],
+  "brilhante": "clube-b03"
+}

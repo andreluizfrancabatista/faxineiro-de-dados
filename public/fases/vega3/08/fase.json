@@ -1,0 +1,46 @@
+{
+  "id": "vega3-08",
+  "narrativa": "vega3",
+  "numero": 8,
+  "tipo": "limpeza",
+  "conteudo": "texto",
+  "arquivo": "estufa_texto.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"estufa_texto.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "08.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "espacos",
+      "coluna": "cultura"
+    },
+    {
+      "tipo": "caixa",
+      "coluna": "cultura"
+    },
+    {
+      "tipo": "espacos",
+      "coluna": "responsavel"
+    }
+  ],
+  "figurinhas": [
+    "vega3-15",
+    "vega3-16"
+  ],
+  "brilhante": "vega3-b08"
+}

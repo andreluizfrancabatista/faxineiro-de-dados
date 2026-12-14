@@ -1,0 +1,28 @@
+{
+  "titulo": "Ipê Roxo, ipe roxo, IPÊ ROXO",
+  "resumo": "O mesmo adversário escrito de cinco jeitos. Quem fez gol na gente, afinal?",
+  "falas": [
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "Quero saber contra quem a defesa sofre mais. A planilha diz que enfrentamos 21 times. A Copa tem 10."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Acento, sem acento, sigla, ponto. Vou reduzir tudo a um nome oficial."
+    }
+  ],
+  "objetivo": "Deixe adversario e competicao só com os nomes oficiais.",
+  "regras": [
+    "Nomes oficiais dos adversários: \"Ipê Roxo E.C.\", \"Atlético Serra Azul\", \"União Buriti\", \"Vereda F.C.\", \"Carcará F.C.\".",
+    "Competições oficiais: \"Copa do Planalto\" e \"Amistoso\" (\"amist.\" é amistoso).",
+    "Não remova linhas."
+  ],
+  "dicas": [
+    "Crie uma versão \"chave\" do texto: strip, lower e sem acentos. Assim as variações viram poucas formas.",
+    "Para tirar acentos: .str.normalize(\"NFKD\").str.encode(\"ascii\", \"ignore\").str.decode(\"ascii\").",
+    "Depois, um dicionário com .map() traduz cada chave para o nome oficial. Confira com value_counts() se não sobrou NaN."
+  ],
+  "conclusao": "Descoberta: a defesa sofre contra times que jogam pelas pontas. Treino de cobertura a semana toda."
+}

@@ -1,0 +1,43 @@
+socio_id,nome,data_nascimento,bairro,plano,data_adesao
+1000,Henrique Uchoa,1993-07-03,Vila Nova,família,2024-01-25
+1001,Caio Pacheco,1995-01-17,Jardim Serena,arquibancada,2024-02-02
+1002,Lauro Toledo,1992-04-04,Centro,família,2024-02-24
+1003,Márcio Sampaio,1971-01-16,Jardim Serena,cadeira,2024-03-14
+1004,Júlio Fagundes,1996-05-03,Beira-Rio,família,2024-03-21
+1004,Júlio Fagundes,1996-05-03,Beira-Rio,família,2024-03-21
+1005,Edson Jardim,2007-04-24,Beira-Rio,família,2024-03-21
+1006,Benício Dantas,1981-03-03,Vila Nova,cadeira,2024-06-04
+1007,Júlio Fagundes,1996-05-03,Centro,arquibancada,2024-06-12
+1008,Yuri Guimarães,1980-08-10,Jardim Serena,família,2024-07-07
+1008,Yuri Guimarães,1980-08-10,Jardim Serena,família,2024-07-07
+1009,Geraldo Quintela,2013-01-13,Centro,cadeira,2024-07-14
+1010,Davi Zanetti,1978-09-29,Vila Nova,arquibancada,2024-07-24
+1011,Davi Coutinho,1999-07-01,Jardim Serena,família,2024-08-07
+1012,Bruno Nogueira,1990-02-24,Vila Nova,família,2024-08-31
+1013,Élton Rezende,1992-05-02,Centro,família,2024-10-16
+1014,Gilson Damasceno,1995-08-05,Vila Nova,cadeira,2024-11-25
+1015,Anderson Nogueira,1963-10-11,Vila Nova,cadeira,2024-12-03
+1016,Lauro Toledo,1992-04-04,Vila Nova,família,2024-12-15
+1017,Leandro Xavier,1967-09-25,Centro,cadeira,2024-12-18
+1018,Geraldo Quintela,2013-01-13,Jardim Serena,arquibancada,2024-12-21
+1019,Geraldo Xavier,1973-01-20,Vila Nova,cadeira,2025-01-05
+1020,Geraldo Zanetti,2000-02-23,Vila Nova,família,2025-01-17
+1021,Ícaro Albuquerque,1959-04-27,Alto do Ipê,família,2025-01-30
+1022,Caio Fagundes,2005-04-14,Alto do Ipê,cadeira,2025-02-05
+1023,Sávio Albuquerque,1982-07-26,Centro,família,2025-03-02
+1024,Kleber Xavier,1982-08-26,Vila Nova,cadeira,2025-03-22
+1025,Lauro Nogueira,1978-10-02,Alto do Ipê,família,2025-05-09
+1026,Gilson Damasceno,1995-08-05,Centro,cadeira,2025-05-10
+1027,Lauro Albuquerque,1999-12-25,Vila Nova,arquibancada,2025-05-19
+1027,Lauro Albuquerque,1999-12-25,Vila Nova,arquibancada,2025-05-19
+1028,Diogo Fagundes,1991-07-30,Jardim Serena,família,2025-07-01
+1029,Leandro Inácio,1982-03-25,Jardim Serena,família,2025-07-06
+1030,Benício Valadares,1981-11-07,Alto do Ipê,cadeira,2025-08-07
+1031,Júlio Xavier,1969-10-26,Alto do Ipê,cadeira,2025-08-10
+1032,Benício Valadares,1981-11-07,Jardim Serena,arquibancada,2025-08-22
+1033,Igor Dantas,2012-10-12,Beira-Rio,arquibancada,2025-09-17
+1034,Benício Rezende,2010-05-18,Vila Nova,arquibancada,2025-09-23
+1035,Davi Esteves,1955-04-21,Vila Nova,arquibancada,2025-09-27
+1036,Igor Xavier,1989-04-29,Centro,família,2025-10-02
+1037,Júlio Macedo,1965-12-20,Beira-Rio,arquibancada,2025-10-11
+1038,Fábio Fagundes,1999-01-30,Alto do Ipê,família,2025-11-19

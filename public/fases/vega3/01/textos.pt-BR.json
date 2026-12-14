@@ -1,0 +1,38 @@
+{
+  "titulo": "Primeiro turno na Vega-3",
+  "resumo": "Os sensores ambientais falam muito. Quanto do que dizem está vazio?",
+  "falas": [
+    {
+      "quem": "nadir",
+      "expressao": "neutro",
+      "texto": "Cientista Kai, bem-vinda à Vega-3. O Ravi consertou o banco de dados. Agora o problema são os dados dentro dele."
+    },
+    {
+      "quem": "orbi",
+      "expressao": "neutro",
+      "texto": "Tenho 60 leituras de sensores. Algumas dizem \"nada\". Literalmente."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Antes de mexer em qualquer coisa, vou olhar. Exploração primeiro, faxina depois."
+    }
+  ],
+  "objetivo": "Explore sensores.csv e guarde as respostas nas variáveis pedidas.",
+  "regras": [
+    "Cada linha é uma leitura de um sensor em um módulo.",
+    "valor vazio: o sensor não respondeu naquele ciclo."
+  ],
+  "perguntas": {
+    "total_leituras": "Quantas leituras há no arquivo?",
+    "leituras_sem_valor": "Quantas leituras estão sem valor?",
+    "modulo_mais_leituras": "Qual módulo tem mais leituras? (por exemplo \"M2\")",
+    "sensores_distintos": "Quantos tipos de sensor diferentes aparecem?"
+  },
+  "dicas": [
+    "df.shape, df.info() e df.head() dão o panorama.",
+    "isna().sum() conta vazios; value_counts() conta ocorrências; nunique() conta valores distintos.",
+    "O módulo com mais leituras: df[\"modulo\"].value_counts().idxmax()."
+  ],
+  "conclusao": "Mapa dos sensores pronto. ORBI ficou impressionada. Ou fingiu bem."
+}

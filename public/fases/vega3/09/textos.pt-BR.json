@@ -1,0 +1,28 @@
+{
+  "titulo": "Módulo 4, mod-4, M4",
+  "resumo": "Seis módulos, vinte e tantas formas de escrevê-los.",
+  "falas": [
+    {
+      "quem": "nadir",
+      "expressao": "neutro",
+      "texto": "Quero o status de cada módulo antes da tempestade. O painel mostra 27 módulos. A colônia tem 6."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Cada técnico escreve de um jeito. E \"nominal\", \"pane\" e \"atenção\" também precisam virar categorias oficiais."
+    }
+  ],
+  "objetivo": "Deixe modulo e status só com os valores oficiais.",
+  "regras": [
+    "modulo oficial: M1 a M6 (\"Módulo 4\", \"mod-4\" e \"modulo 04\" são o M4).",
+    "status oficial: ok, alerta ou falha. \"nominal\" é ok; \"atenção\" é alerta; \"pane\" é falha.",
+    "Não remova linhas."
+  ],
+  "dicas": [
+    "value_counts() revela as variações.",
+    "O número do módulo pode ser extraído com .str.extract(r\"(\\d+)\"). Depois monte \"M\" + número (cuidado com o zero de \"04\").",
+    "Para o status: strip, lower e um dicionário com .map(). Confira se não sobrou NaN."
+  ],
+  "conclusao": "Painel com seis módulos. O M6 estava em alerta escondido entre as variações. Ravi já está lá com a chave inglesa."
+}

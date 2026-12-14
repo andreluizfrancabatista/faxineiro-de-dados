@@ -1,0 +1,37 @@
+verificacao,modulo,status
+1,modulo 01,nominal
+2,modulo 02,nominal
+3,modulo 01,ALERTA
+4,modulo 03,ALERTA
+5,Módulo 1,Nominal
+6,M3,Alerta 
+7,MÓDULO 1 ,Nominal
+8,modulo 04,pane
+9,m2,Alerta 
+10,mod-3,Nominal
+11,mod-6,ok
+12,m3,atenção
+13,m2,nominal
+14,MÓDULO 3 ,ok
+15,M3,Ok 
+16,modulo 04,ok
+17,MÓDULO 4 ,nominal
+18,modulo 01,Nominal
+19,modulo 02,alerta
+20,Módulo 6,OK
+21,Módulo 4,Ok 
+22,Módulo 1,atenção
+23,modulo 05,Nominal
+24,modulo 03,OK
+25,M1, Falha
+26,M3,OK
+27,mod-4,nominal
+28,m3,OK
+29,Módulo 2,Ok 
+30,m3,Ok 
+31,m4,OK
+32,m4,falha
+33,modulo 02,Ok 
+34,Módulo 3,nominal
+35,M2,Nominal
+36,m2,OK

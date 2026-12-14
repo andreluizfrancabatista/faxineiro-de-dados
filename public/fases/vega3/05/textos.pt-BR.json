@@ -1,0 +1,31 @@
+{
+  "titulo": "O rádio que repete",
+  "resumo": "Entregas registradas duas vezes. E correções que viraram entregas novas.",
+  "falas": [
+    {
+      "quem": "orbi",
+      "expressao": "neutro",
+      "texto": "Pela minha contagem, recebemos 40 filtros de CO2. Pela contagem do Ravi, 20. Pela física, só cabem 20."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "O rádio repete mensagens, e quem confere a carga relança o lote com a quantidade corrigida. Duas duplicatas diferentes."
+    }
+  ],
+  "objetivo": "Deixe uma linha por item + lote, com a quantidade conferida.",
+  "regras": [
+    "Linhas totalmente iguais são ecos do rádio.",
+    "O mesmo item + lote lançado de novo é uma correção: vale o ÚLTIMO registro.",
+    "Não altere os valores."
+  ],
+  "dicas": [
+    "duplicated() e drop_duplicates() tratam linhas idênticas.",
+    "Use subset=[\"item\", \"lote\"] para comparar só essas colunas.",
+    "keep=\"last\" mantém a última ocorrência."
+  ],
+  "mensagens": {
+    "keep_errado": "O número de linhas está certo, mas {n} quantidades não são as conferidas. Qual ocorrência você manteve?"
+  },
+  "conclusao": "Estoque real: dá para chegar até a próxima nave, com folga de seis dias. A comandante respirou. Literalmente."
+}

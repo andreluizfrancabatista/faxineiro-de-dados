@@ -1,0 +1,49 @@
+{
+  "id": "vega3-06",
+  "narrativa": "vega3",
+  "numero": 6,
+  "tipo": "limpeza",
+  "conteudo": "tipos-numeros",
+  "arquivo": "energia.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"energia.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "06.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "dtype",
+      "coluna": "consumo",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "geracao_solar",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "bateria",
+      "esperado": "int"
+    }
+  ],
+  "figurinhas": [
+    "vega3-11",
+    "vega3-12"
+  ],
+  "brilhante": "vega3-b06"
+}

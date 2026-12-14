@@ -1,0 +1,32 @@
+{
+  "titulo": "Telemetria em quatro calendários",
+  "resumo": "Cada antena escreve a data de um jeito. E às vezes o sinal some.",
+  "falas": [
+    {
+      "quem": "orbi",
+      "expressao": "neutro",
+      "texto": "Recebi pacotes da sonda em 14/03, 2187-03-15 e 16.03.2187. Ou recebi no mesmo dia três vezes. Não sei. Gostaria de saber."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Formatos misturados. Vou converter tudo para datetime e deixar o sinal perdido como vazio."
+    }
+  ],
+  "objetivo": "Converta recebido_em para datetime.",
+  "regras": [
+    "Datas com barra, hífen ou ponto vêm com o dia antes do mês.",
+    "Datas aaaa-mm-dd também são válidas.",
+    "\"SINAL PERDIDO\" deve virar NaT, sem remover a linha."
+  ],
+  "dicas": [
+    "pd.to_datetime faz a conversão.",
+    "errors=\"coerce\" e dayfirst=True são seus amigos.",
+    "Com formatos misturados, format=\"mixed\"."
+  ],
+  "mensagens": {
+    "nat_demais": "recebido_em tem {n_df} datas vazias (NaT), mas só {n_esp} pacotes têm \"SINAL PERDIDO\". O pandas não entendeu todos os formatos.",
+    "dia_mes": "{n} datas não batem. O dia e o mês foram trocados em algum formato?"
+  },
+  "conclusao": "Linha do tempo da sonda reconstruída: ela mandou o alerta de tempestade solar três dias antes. Ainda bem que agora sabemos ler."
+}

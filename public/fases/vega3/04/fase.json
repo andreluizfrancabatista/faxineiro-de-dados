@@ -1,0 +1,50 @@
+{
+  "id": "vega3-04",
+  "narrativa": "vega3",
+  "numero": 4,
+  "tipo": "limpeza",
+  "conteudo": "ausentes-decisao",
+  "arquivo": "sinais_vitais.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"sinais_vitais.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": true,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "marcar",
+      "solucao": "04-marcar.py",
+      "aceito": true,
+      "comentario": "marcar"
+    },
+    {
+      "id": "remover",
+      "solucao": "04-remover.py",
+      "aceito": true,
+      "comentario": "remover"
+    },
+    {
+      "id": "anterior",
+      "solucao": "04-anterior.py",
+      "aceito": false,
+      "comentario": "anterior"
+    },
+    {
+      "id": "media",
+      "solucao": "04-media.py",
+      "aceito": false,
+      "comentario": "media"
+    }
+  ],
+  "figurinhas": [
+    "vega3-07",
+    "vega3-08"
+  ],
+  "brilhante": "vega3-b04"
+}

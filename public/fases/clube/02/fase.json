@@ -1,0 +1,38 @@
+{
+  "id": "clube-02",
+  "narrativa": "clube",
+  "numero": 2,
+  "tipo": "perguntas",
+  "conteudo": "exploracao",
+  "arquivo": "sumulas.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "respostas": [
+    {
+      "variavel": "jogos"
+    },
+    {
+      "variavel": "media_gols_mandante"
+    },
+    {
+      "variavel": "jogos_sem_arbitro"
+    },
+    {
+      "variavel": "colunas_com_ausentes"
+    }
+  ],
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"sumulas.csv\")\nprint(df.head())\n\n# guarde cada resposta na variável indicada\njogos = None\nmedia_gols_mandante = None\njogos_sem_arbitro = None\ncolunas_com_ausentes = None\n",
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "02.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "figurinhas": [
+    "clube-03",
+    "clube-04"
+  ],
+  "brilhante": "clube-b02"
+}

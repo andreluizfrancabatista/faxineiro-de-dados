@@ -1,0 +1,54 @@
+{
+  "id": "clube-06",
+  "narrativa": "clube",
+  "numero": 6,
+  "tipo": "limpeza",
+  "conteudo": "tipos-numeros",
+  "arquivo": "bilheteria.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"bilheteria.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "06.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "dtype",
+      "coluna": "preco",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "receita",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "ingressos",
+      "esperado": "int"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "ingressos",
+      "mensagem": "milhar"
+    }
+  ],
+  "figurinhas": [
+    "clube-11",
+    "clube-12"
+  ],
+  "brilhante": "clube-b06"
+}

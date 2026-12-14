@@ -1,0 +1,34 @@
+{
+  "titulo": "Sinais vitais na enfermaria",
+  "resumo": "O monitor da Tainá falhou em algumas horas. O que fazer com os buracos?",
+  "falas": [
+    {
+      "quem": "nadir",
+      "expressao": "neutro",
+      "texto": "A Tainá está em observação. O monitor cardíaco falhou algumas vezes. A médica vai decidir com base nesses dados."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Dado médico pede cuidado. Inventar uma batida de coração é bem diferente de inventar um peso."
+    }
+  ],
+  "objetivo": "Trate as horas sem frequência cardíaca. Escolha uma estratégia defensável para dados médicos.",
+  "regras": [
+    "Os registros estão em ordem de hora: mantenha essa ordem.",
+    "A médica precisa saber quais medidas são reais.",
+    "Opções aceitas: manter o vazio e criar a coluna booleana fc_ausente (True onde o monitor falhou), ou remover as horas sem medida."
+  ],
+  "dicas": [
+    "Pense em quem vai ler: a médica. Um número estimado pode esconder uma arritmia.",
+    "Marcar: df[\"fc_ausente\"] = df[\"freq_cardiaca\"].isna().",
+    "Remover: dropna(subset=[\"freq_cardiaca\"]). Perde a temperatura daquelas horas, mas não inventa nada."
+  ],
+  "comentarios": {
+    "marcar": "Você manteve os vazios e marcou onde estão. A médica vê todos os dados e sabe exatamente onde o monitor falhou. Em dado clínico, essa transparência vale ouro.",
+    "remover": "Você removeu as horas sem medida. Nada foi inventado, mas a temperatura dessas horas se perdeu. Aceitável, se a médica souber que houve falhas.",
+    "anterior": "Repetir a frequência da hora anterior fabrica batimentos que ninguém mediu: uma arritmia naquela hora desapareceria da tela. Em dado clínico, não. Tente outra estratégia.",
+    "media": "A média inventa uma frequência \"normal\" justamente nas horas sem medida. Se a Tainá piorou nesse intervalo, ninguém saberia. Tente outra estratégia."
+  },
+  "conclusao": "A médica viu as falhas do monitor e pediu um aparelho reserva. A Tainá está bem. ORBI mandou flores digitais."
+}

@@ -1,0 +1,28 @@
+{
+  "titulo": "Zagueiro, ZAGUEIRO e \" zagueiro \"",
+  "resumo": "Para o computador, são três posições diferentes.",
+  "falas": [
+    {
+      "quem": "tonhao",
+      "expressao": "neutro",
+      "texto": "O relatório diz que temos 14 posições diferentes. Eu só conheço umas seis."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Maiúsculas, minúsculas e espaços sobrando. O texto parece igual, mas não é."
+    }
+  ],
+  "objetivo": "Padronize as colunas de texto do elenco.",
+  "regras": [
+    "posicao: só minúsculas e sem espaços no começo ou no fim.",
+    "nome: sem espaços no começo ou no fim e sem espaços repetidos entre as palavras.",
+    "Não mude a capitalização dos nomes."
+  ],
+  "dicas": [
+    "df[\"posicao\"].value_counts() mostra as variações. Métodos de texto ficam em .str: .str.strip(), .str.lower().",
+    "Os métodos podem ser encadeados: df[\"posicao\"].str.strip().str.lower().",
+    "Para espaços repetidos no meio: .str.replace(r\"\\s+\", \" \", regex=True)."
+  ],
+  "conclusao": "Seis posições, como o Tonhão dizia. Agora dá para ver que faltam laterais, e a diretoria foi atrás de um."
+}

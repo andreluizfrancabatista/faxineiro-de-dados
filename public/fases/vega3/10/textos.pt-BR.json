@@ -1,0 +1,28 @@
+{
+  "titulo": "Mais frio que o zero absoluto",
+  "resumo": "Um sensor marcou -300 °C. Nem o espaço é tão frio.",
+  "falas": [
+    {
+      "quem": "orbi",
+      "expressao": "neutro",
+      "texto": "Alerta: o M3 está a -300 °C e com 140% de oxigênio. Recomendo pânico."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "frustrado",
+      "texto": "Recomendo física. Abaixo de -273,15 °C não existe, e oxigênio passa de 100% só em sensor com defeito."
+    }
+  ],
+  "objetivo": "Aplique as regras físicas aos sensores do habitat.",
+  "regras": [
+    "temperatura_c abaixo de -273,15 (zero absoluto) é leitura impossível: remova a linha.",
+    "pressao_kpa negativa é impossível: remova a linha.",
+    "oxigenio_pct deve ficar entre 0 e 100: valores fora devem ser LIMITADOS à faixa, sem remover a linha."
+  ],
+  "dicas": [
+    "describe() mostra os extremos de cada coluna.",
+    "Filtros com condições: df[df[\"temperatura_c\"] >= -273.15].",
+    "clip(0, 100) limita sem remover."
+  ],
+  "conclusao": "Pânico cancelado. Os sensores com defeito foram trocados antes da tempestade."
+}

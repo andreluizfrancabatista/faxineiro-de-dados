@@ -1,0 +1,31 @@
+{
+  "titulo": "O colete de GPS",
+  "resumo": "Sessões sem atleta e distâncias que sumiram no meio do treino.",
+  "falas": [
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "Compramos coletes de GPS usados. Metade da bateria, metade dos dados."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Sessão sem atleta não serve para nada: não sei de quem é. Já distância vazia dá para estimar."
+    }
+  ],
+  "objetivo": "Remova as sessões sem atleta e preencha as distâncias vazias com a mediana.",
+  "regras": [
+    "Linha sem atleta_id não pode ser atribuída a ninguém: remova.",
+    "distancia_km vazia: preencha com a mediana da coluna, calculada DEPOIS de remover as sessões sem atleta.",
+    "atleta_id deve terminar como número inteiro (int)."
+  ],
+  "dicas": [
+    "dropna(subset=[...]) remove só as linhas com vazio nas colunas indicadas.",
+    "fillna(valor) preenche os vazios. A mediana sai de df[\"distancia_km\"].median().",
+    "Depois de remover os vazios, atleta_id ainda é float (por causa dos NaN que existiam). Use astype(int)."
+  ],
+  "mensagens": {
+    "mediana_errada": "Os valores de distancia_km não batem ({n} diferentes). A mediana foi calculada depois de remover as sessões sem atleta?"
+  },
+  "conclusao": "Com a carga real de cada atleta, a comissão parou de cansar os titulares antes do jogo."
+}

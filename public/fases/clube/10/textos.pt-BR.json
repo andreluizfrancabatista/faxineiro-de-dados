@@ -1,0 +1,28 @@
+{
+  "titulo": "Trinta e sete gols numa partida",
+  "resumo": "O scout diz que um atacante fez 37 gols com 4 chutes. Lindo. Impossível.",
+  "falas": [
+    {
+      "quem": "tonhao",
+      "expressao": "comemorando",
+      "texto": "Trinta e sete gols! Bota esse menino de titular!"
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "frustrado",
+      "texto": "Com quatro finalizações? E tem atleta de 230 anos e jogo de 900 minutos. Hora das regras de negócio."
+    }
+  ],
+  "objetivo": "Aplique as regras de negócio do scout.",
+  "regras": [
+    "Atletas do elenco têm entre 16 e 45 anos: linhas fora disso são erro de digitação e devem ser removidas.",
+    "Ninguém faz mais gols do que finalizações: remova essas linhas.",
+    "minutos fica entre 0 e 120 (prorrogação incluída): valores fora disso foram lançados errado e devem ser LIMITADOS a essa faixa, sem remover a linha."
+  ],
+  "dicas": [
+    "describe() mostra mínimos e máximos: um jeito rápido de achar valores impossíveis.",
+    "Filtre com condições: df[(df[\"idade\"] >= 16) & (df[\"idade\"] <= 45)]. Os parênteses são obrigatórios.",
+    "Para limitar sem remover: df[\"minutos\"].clip(0, 120)."
+  ],
+  "conclusao": "Scout confiável: o \"artilheiro de 37 gols\" virou reserva, e o verdadeiro artilheiro, titular. Gols de verdade vieram."
+}

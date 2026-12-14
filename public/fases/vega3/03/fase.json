@@ -1,0 +1,55 @@
+{
+  "id": "vega3-03",
+  "narrativa": "vega3",
+  "numero": 3,
+  "tipo": "limpeza",
+  "conteudo": "ausentes",
+  "arquivo": "estufa.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"estufa.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "03.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "nulos",
+      "coluna": "canteiro"
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "massa_kg"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "canteiro",
+      "esperado": "int"
+    },
+    {
+      "tipo": "linhas"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "massa_kg",
+      "mensagem": "mediana_errada"
+    }
+  ],
+  "figurinhas": [
+    "vega3-05",
+    "vega3-06"
+  ],
+  "brilhante": "vega3-b03"
+}

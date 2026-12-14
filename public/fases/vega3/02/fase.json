@@ -1,0 +1,38 @@
+{
+  "id": "vega3-02",
+  "narrativa": "vega3",
+  "numero": 2,
+  "tipo": "perguntas",
+  "conteudo": "exploracao",
+  "arquivo": "estoque.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "respostas": [
+    {
+      "variavel": "itens"
+    },
+    {
+      "variavel": "sem_validade"
+    },
+    {
+      "variavel": "categoria_mais_comum"
+    },
+    {
+      "variavel": "quantidade_maxima"
+    }
+  ],
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"estoque.csv\")\nprint(df.head())\n\n# guarde cada resposta na variável indicada\nitens = None\nsem_validade = None\ncategoria_mais_comum = None\nquantidade_maxima = None\n",
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "02.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "figurinhas": [
+    "vega3-03",
+    "vega3-04"
+  ],
+  "brilhante": "vega3-b02"
+}

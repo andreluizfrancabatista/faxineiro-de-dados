@@ -1,0 +1,52 @@
+{
+  "id": "clube-05",
+  "narrativa": "clube",
+  "numero": 5,
+  "tipo": "limpeza",
+  "conteudo": "duplicatas",
+  "arquivo": "socios.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"socios.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "05.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "duplicatas"
+    },
+    {
+      "tipo": "duplicatas",
+      "subset": [
+        "nome",
+        "data_nascimento"
+      ]
+    },
+    {
+      "tipo": "linhas"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "plano",
+      "mensagem": "keep_errado"
+    }
+  ],
+  "figurinhas": [
+    "clube-09",
+    "clube-10"
+  ],
+  "brilhante": "clube-b05"
+}

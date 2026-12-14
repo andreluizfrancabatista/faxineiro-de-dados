@@ -1,0 +1,35 @@
+{
+  "titulo": "A tempestade solar",
+  "resumo": "Em poucas horas a tempestade chega. Para onde a tripulação deve ir?",
+  "falas": [
+    {
+      "quem": "nadir",
+      "expressao": "neutro",
+      "texto": "Tempestade solar em seis horas. Preciso escolher o módulo mais protegido para abrigar todo mundo."
+    },
+    {
+      "quem": "orbi",
+      "expressao": "neutro",
+      "texto": "Os dados de radiação estão... digamos que criativos."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Duplicatas, módulos de mil jeitos, datas misturadas, unidades no texto e leituras impossíveis. Sem roteiro. Vamos."
+    }
+  ],
+  "objetivo": "Entregue a tabela de radiação limpa. Desta vez não há passo a passo: só as regras.",
+  "regras": [
+    "Colunas finais, nesta ordem: leitura, modulo, data_leitura, radiacao_msv, blindagem_pct. A coluna do operador não interessa.",
+    "Cada leitura (número) aparece uma vez: em repetições, vale a ÚLTIMA do arquivo.",
+    "modulo oficial: M1 a M6.",
+    "data_leitura: datetime (dia antes do mês). radiacao_msv: float, sem a unidade. blindagem_pct: int, sem o \"%\".",
+    "Remova leituras sem radiação ou com radiação negativa. blindagem_pct acima de 100 deve ser limitada a 100."
+  ],
+  "dicas": [
+    "Comece pelos nomes das colunas. Depois uma regra por vez, conferindo com info() e value_counts().",
+    "Revise: drop_duplicates com subset e keep, str.extract para o número do módulo, to_datetime com format=\"mixed\".",
+    "Converta antes de filtrar: comparar \"-4,00 mSv\" com zero não funciona enquanto for texto."
+  ],
+  "conclusao": "Dados limpos, decisão tomada."
+}

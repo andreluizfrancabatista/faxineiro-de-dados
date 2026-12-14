@@ -1,0 +1,46 @@
+{
+  "id": "clube-08",
+  "narrativa": "clube",
+  "numero": 8,
+  "tipo": "limpeza",
+  "conteudo": "texto",
+  "arquivo": "elenco_texto.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"elenco_texto.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "08.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "espacos",
+      "coluna": "posicao"
+    },
+    {
+      "tipo": "caixa",
+      "coluna": "posicao"
+    },
+    {
+      "tipo": "espacos",
+      "coluna": "nome"
+    }
+  ],
+  "figurinhas": [
+    "clube-15",
+    "clube-16"
+  ],
+  "brilhante": "clube-b08"
+}

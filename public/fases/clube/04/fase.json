@@ -1,0 +1,50 @@
+{
+  "id": "clube-04",
+  "narrativa": "clube",
+  "numero": 4,
+  "tipo": "limpeza",
+  "conteudo": "ausentes-decisao",
+  "arquivo": "monitoramento.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"monitoramento.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": true,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "anterior",
+      "solucao": "04-anterior.py",
+      "aceito": true,
+      "comentario": "anterior"
+    },
+    {
+      "id": "marcar",
+      "solucao": "04-marcar.py",
+      "aceito": true,
+      "comentario": "marcar"
+    },
+    {
+      "id": "remover",
+      "solucao": "04-remover.py",
+      "aceito": true,
+      "comentario": "remover"
+    },
+    {
+      "id": "media",
+      "solucao": "04-media.py",
+      "aceito": false,
+      "comentario": "media"
+    }
+  ],
+  "figurinhas": [
+    "clube-07",
+    "clube-08"
+  ],
+  "brilhante": "clube-b04"
+}

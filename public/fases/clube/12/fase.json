@@ -1,0 +1,78 @@
+{
+  "id": "clube-12",
+  "narrativa": "clube",
+  "numero": 12,
+  "tipo": "limpeza",
+  "conteudo": "desafio-final",
+  "arquivo": "reforcos.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"reforcos.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "12.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "duplicatas",
+      "subset": [
+        "nome"
+      ]
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "data_avaliacao",
+      "esperado": "datetime"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "nota_tecnica",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "salario_pedido",
+      "esperado": "float"
+    },
+    {
+      "tipo": "categorias",
+      "coluna": "posicao"
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "idade",
+      "min": 16,
+      "max": 45
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "nota_tecnica",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "nota_tecnica"
+    },
+    {
+      "tipo": "linhas"
+    }
+  ],
+  "figurinhas": [
+    "clube-23",
+    "clube-24"
+  ],
+  "brilhante": "clube-b12"
+}

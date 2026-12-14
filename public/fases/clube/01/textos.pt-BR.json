@@ -1,0 +1,38 @@
+{
+  "titulo": "A planilha do elenco",
+  "resumo": "Antes de limpar, olhe. Quantos atletas o Tamanduá tem, afinal?",
+  "falas": [
+    {
+      "quem": "celeste",
+      "expressao": "neutro",
+      "texto": "Que bom ter você no Tamanduá F.C. Último lugar da Copa do Planalto, seis jogos sem vencer e um elenco que nem sabemos o tamanho."
+    },
+    {
+      "quem": "valdir",
+      "expressao": "neutro",
+      "texto": "Eu escalo no feeling. O feeling anda péssimo."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Antes de mudar qualquer coisa, vou entender os dados. Começando pela planilha do elenco."
+    }
+  ],
+  "objetivo": "Explore elenco.csv e guarde as respostas nas variáveis pedidas. Não precisa limpar nada ainda.",
+  "regras": [
+    "Cada linha é um atleta inscrito.",
+    "Posição vazia significa que ninguém anotou a posição do atleta."
+  ],
+  "perguntas": {
+    "total_atletas": "Quantos atletas há no elenco?",
+    "sem_posicao": "Quantos atletas estão com a posição vazia?",
+    "altura_mediana": "Qual é a altura mediana (em cm), ignorando os vazios?",
+    "posicao_mais_comum": "Qual posição aparece mais vezes? (o texto, por exemplo \"meia\")"
+  },
+  "dicas": [
+    "Comece com df.head(), df.shape e df.info(). O info() mostra quantos valores não nulos cada coluna tem.",
+    "df[\"coluna\"].isna().sum() conta os vazios. value_counts() conta quantas vezes cada valor aparece.",
+    "median() já ignora os NaN. Para o valor mais frequente: df[\"posicao\"].value_counts().idxmax()."
+  ],
+  "conclusao": "Agora o Seu Valdir sabe quem tem no elenco, e descobriu que escalava gente sem posição definida."
+}

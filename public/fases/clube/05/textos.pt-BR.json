@@ -1,0 +1,31 @@
+{
+  "titulo": "Sócios em dobro",
+  "resumo": "A planilha foi colada duas vezes. E tem gente que se cadastrou de novo.",
+  "falas": [
+    {
+      "quem": "celeste",
+      "expressao": "neutro",
+      "texto": "Temos mais sócios do que torcedores no estádio. Ou somos muito queridos, ou alguém fez besteira."
+    },
+    {
+      "quem": "protagonista",
+      "expressao": "concentrado",
+      "texto": "Linhas idênticas e gente recadastrada com outro número de sócio. Duas duplicatas diferentes."
+    }
+  ],
+  "objetivo": "Deixe uma linha por pessoa, mantendo o cadastro mais recente.",
+  "regras": [
+    "A mesma pessoa é identificada por nome + data_nascimento.",
+    "O arquivo está em ordem de cadastro: quando a pessoa aparece mais de uma vez, vale o ÚLTIMO cadastro (plano e bairro atualizados).",
+    "Não altere os valores das colunas."
+  ],
+  "dicas": [
+    "df.duplicated().sum() conta as linhas idênticas. drop_duplicates() remove essas linhas.",
+    "Para considerar só algumas colunas: drop_duplicates(subset=[\"nome\", \"data_nascimento\"]).",
+    "O parâmetro keep escolhe qual ocorrência fica. O padrão é \"first\"; aqui vale o último cadastro."
+  ],
+  "mensagens": {
+    "keep_errado": "Sobrou o número certo de sócios, mas o plano de {n} deles não é o mais recente. Qual ocorrência você manteve?"
+  },
+  "conclusao": "Sócios contados direito: a diretoria descobriu quem está em dia e cobrou com educação. Entrou dinheiro para chuteiras."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "clube-07",
+  "narrativa": "clube",
+  "numero": 7,
+  "tipo": "limpeza",
+  "conteudo": "tipos-datas",
+  "arquivo": "calendario.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"calendario.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "07.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "dtype",
+      "coluna": "data_jogo",
+      "esperado": "datetime"
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "data_jogo",
+      "mensagem": "nat_demais"
+    },
+    {
+      "tipo": "valores",
+      "coluna": "data_jogo",
+      "mensagem": "dia_mes"
+    }
+  ],
+  "figurinhas": [
+    "clube-13",
+    "clube-14"
+  ],
+  "brilhante": "clube-b07"
+}

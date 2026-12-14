@@ -1,0 +1,78 @@
+{
+  "id": "vega3-12",
+  "narrativa": "vega3",
+  "numero": 12,
+  "tipo": "limpeza",
+  "conteudo": "desafio-final",
+  "arquivo": "radiacao.csv",
+  "variavel": "df",
+  "limite_segundos": 10,
+  "codigo_inicial": "import pandas as pd\n\ndf = pd.read_csv(\"radiacao.csv\")\n\n# escreva sua limpeza aqui; o resultado deve ficar em df\n",
+  "comparacao": {
+    "colunas": "exatas",
+    "ordem_colunas": true,
+    "dtypes": true,
+    "ordem_linhas": false,
+    "indice": "ignorar",
+    "tolerancia": 1e-06
+  },
+  "esperados": [
+    {
+      "id": "principal",
+      "solucao": "12.py",
+      "aceito": true,
+      "comentario": null
+    }
+  ],
+  "diagnosticos": [
+    {
+      "tipo": "duplicatas",
+      "subset": [
+        "leitura"
+      ]
+    },
+    {
+      "tipo": "categorias",
+      "coluna": "modulo"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "data_leitura",
+      "esperado": "datetime"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "radiacao_msv",
+      "esperado": "float"
+    },
+    {
+      "tipo": "dtype",
+      "coluna": "blindagem_pct",
+      "esperado": "int"
+    },
+    {
+      "tipo": "nulos",
+      "coluna": "radiacao_msv"
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "radiacao_msv",
+      "min": 0,
+      "max": 1000000000.0
+    },
+    {
+      "tipo": "faixa",
+      "coluna": "blindagem_pct",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "tipo": "linhas"
+    }
+  ],
+  "figurinhas": [
+    "vega3-23",
+    "vega3-24"
+  ],
+  "brilhante": "vega3-b12"
+}
