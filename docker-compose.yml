@@ -1,0 +1,15 @@
+services:
+  faxineiro-de-dados:
+    build: .
+    image: faxineiro-de-dados:latest
+    container_name: faxineiro-de-dados
+    restart: unless-stopped
+    # Só escuta localmente; o Nginx do host publica em https://andrebatista.dev.br/faxineiro-de-dados/
+    ports:
+      - "127.0.0.1:8094:80"
+    # Limita os logs do container (no máximo 3 arquivos de 1 MB)
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"

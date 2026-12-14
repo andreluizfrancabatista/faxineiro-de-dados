@@ -1,0 +1,150 @@
+"""
+Faxineiro de Dados - gera SPRITES.md a partir de tools/arte.py.
+O texto fixo (guia de estilo, consistência) fica em CABECALHO abaixo.
+Uso: python3 tools/gerar_sprites_md.py
+"""
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arte import ARTE  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+CABECALHO = r'''# Faxineiro de Dados - sprites e arte
+
+Tudo o que precisa ser desenhado para o jogo. Hoje todos os arquivos são **placeholders** (retângulo com o nome
+do arquivo e as dimensões). Para a arte aparecer, basta **substituir o arquivo com o mesmo nome** em
+`public/assets/`. Não é preciso mexer em código.
+
+Total: **{total} imagens** ({jogo} usadas no jogo + {refs} folhas de referência de personagens, que não
+aparecem no jogo).
+
+## Como usar este arquivo
+
+1. Cole o **guia de estilo** (seção A) no começo da conversa com o ChatGPT ou o Gemini, ou antes de cada prompt.
+2. Gere primeiro as **folhas de referência** dos personagens (seção B) e anexe a folha certa em todas as
+   gerações seguintes daquele personagem.
+3. Para cada imagem da lista (seção C), cole o prompt em inglês. A linha em português diz o que a imagem deve
+   mostrar, para você conferir o resultado.
+4. Salve com o **nome exato** da tabela, na pasta indicada, e rode o ajuste automático:
+   ```bash
+   pip install pillow
+   python3 tools/ajustar_arte.py
+   ```
+   Ele encaixa cada imagem nas dimensões finais sem distorcer (recorte central nas opacas; redução e
+   centralização nas transparentes, com personagens alinhados embaixo) e tira o fundo verde `#00FF00` das
+   imagens que devem ser transparentes. Não mexe em imagens que já estão no tamanho certo.
+5. Commit, push e, na VPS, `git pull && docker compose up -d --build`.
+
+Se apagar um arquivo por engano, `python3 tools/gerar_placeholders.py` recria o placeholder (sem sobrescrever a
+arte que já existe). A lista de imagens fica em `tools/arte.py`; este arquivo é gerado por
+`python3 tools/gerar_sprites_md.py`.
+
+---
+
+## A. Guia de estilo (colar antes de todos os prompts)
+
+```text
+STYLE GUIDE - "Faxineiro de Dados" (retro football sticker album)
+
+Overall look: illustrations for a 1970s-1980s football sticker album, printed on cheap paper.
+- Visible halftone printing dots (CMYK rosette) in the mid-tones and shadows; slight ink misregistration
+  (1-2 px offset of the color plates) is welcome.
+- Saturated colors that are a little faded, as if the album was kept for 40 years; warm aged-paper tint
+  in the highlights; subtle paper grain. No modern glossy gradients, no 3D render look.
+- Clean bold outlines (dark brown #2A2420, not pure black), simple cel shading in 2-3 tones plus halftone.
+- Lighting: soft frontal studio light, like an old team photo; one gentle shadow; no dramatic rim light.
+- Framing: subjects centered with breathing room; portraits are head-and-shoulders like classic player
+  stickers; scenes are simple, readable at small size (stickers are shown about 140 px wide).
+- Metallic accents (frames, trophies, "shiny" stickers) look like printed foil: gold #C9A227 with a soft
+  holographic sheen.
+
+Palette for the FOOTBALL CLUB story (Tamandua F.C.):
+  grass green #2F7D4A, sun yellow #F2B33D, brick red #C8412F, faded blue #2C5D8F,
+  aged cream #F3E6C9, ink brown #2A2420.
+Palette for the SPACE COLONY story (Vega-3):
+  night navy #1F3550, rust orange #E07A2E, teal #3FA7A3, faded magenta #B04A6F,
+  aged cream #F3E6C9, ink brown #2A2420.
+
+DO NOT:
+- write any text, letters, numbers or logos inside the image (the game adds all text), unless the prompt
+  explicitly asks for specific text;
+- use real brands, real club crests, real league or sticker-album brands, real kits or sponsors;
+- draw real people or recognizable faces of real people (athletes, celebrities); all characters are fictional;
+- add borders or frames unless the prompt asks for a frame (the game adds the sticker frame).
+```
+
+## B. Consistência dos personagens
+
+- **Folha de referência primeiro.** Para cada personagem recorrente (as duas protagonistas, Seu Valdir, Tonhão,
+  Dona Celeste, Ravi, ORBI e a Comandante Nadir), gere antes o arquivo `*-referencia.png` (frente, perfil, costas
+  e três expressões). Escolha a melhor versão e **anexe essa imagem** em todos os prompts seguintes daquele
+  personagem, escrevendo "Use the attached reference sheet for consistency" (já incluído nos prompts).
+- **Ravi e ORBI** já existem no Normaliza Aí. Se quiser que fiquem iguais, anexe também a arte do Normaliza Aí
+  como referência (o estilo muda para o de figurinha retrô; o personagem continua o mesmo).
+- **Mesma conversa, mesma sessão:** gere as expressões de um personagem na mesma conversa, uma depois da outra.
+- **Fundo transparente:** peça "transparent background (PNG with alpha)". Se a ferramenta não gerar
+  transparência, os prompts já pedem **fundo liso verde #00FF00**, que o `tools/ajustar_arte.py` remove. Evite
+  verde puro nas roupas e objetos desses personagens.
+- **Dimensões:** gere numa proporção compatível e deixe o script reduzir. Retratos 360 × 440 (≈ 4:5, gere em
+  1024 × 1280 ou 4:5); figurinhas 240 × 320 (3:4, gere em 768 × 1024 ou 3:4); fundos 1920 × 1080 (16:9);
+  capas 600 × 820 (≈ 3:4); molduras 264 × 344; ícones 64 × 64 (gere em 512 × 512, 1:1); logo 1200 × 400 (3:1);
+  card 1200 × 630 (≈ 1,9:1). As imagens são exibidas menores que isso, então ficam nítidas em telas de alta
+  densidade.
+- **Figurinhas "brilhantes"** são uma figurinha a mais por fase (não uma variação de outra). O brilho animado é
+  feito pelo CSS; o prompt só pede um leve aspecto metalizado.
+
+---
+
+## C. Lista completa
+
+'''
+
+SECOES = OrderedDict([
+    ("personagens/", "Personagens (pasta public/assets/personagens/)"),
+    ("figurinhas/", "Figurinhas (pasta public/assets/figurinhas/)"),
+    ("ui/", "Molduras, cantoneiras, texturas e pacotinho (pasta public/assets/ui/)"),
+    ("capas/", "Capas dos álbuns (pasta public/assets/capas/)"),
+    ("fundos/", "Fundos das telas (pasta public/assets/fundos/)"),
+    ("icones/", "Ícones (pasta public/assets/icones/)"),
+    ("", "Logo, card do site e favicon (pasta public/assets/)"),
+])
+
+
+def celula(txt):
+    return str(txt).replace("|", "\\|").replace("\n", " ")
+
+
+def main():
+    total = len(ARTE)
+    refs = sum(1 for a in ARTE if "referencia" in a["caminho"])
+    linhas = [CABECALHO.format(total=total, jogo=total - refs, refs=refs)]
+    usados = set()
+    for prefixo, titulo in SECOES.items():
+        itens = [a for a in ARTE if a["caminho"].startswith(prefixo) and a["caminho"] not in usados
+                 and (prefixo or "/" not in a["caminho"])]
+        if not itens:
+            continue
+        linhas.append(f"### {titulo}\n")
+        linhas.append("| Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |")
+        linhas.append("|---|---|---|---|---|---|---|")
+        for a in itens:
+            usados.add(a["caminho"])
+            nome = a["caminho"].split("/")[-1]
+            formato = "PNG transparente" if a["transparente"] else "PNG opaco"
+            linhas.append(f"| `{nome}` | `public/assets/{a['caminho']}` | {a['largura']} × {a['altura']} | {formato} | "
+                          f"{celula(a['onde'])} | {celula(a['oque'])} | {celula(a['prompt'])} |")
+        linhas.append("")
+    linhas.append("---\n\n## D. Lista resumida (arquivo e dimensões)\n")
+    linhas.append("```text")
+    for a in ARTE:
+        linhas.append(f"{a['caminho']:<45} {a['largura']}x{a['altura']}{'  (transparente)' if a['transparente'] else ''}")
+    linhas.append("```\n")
+    (RAIZ / "SPRITES.md").write_text("\n".join(linhas), encoding="utf-8")
+    print(f"SPRITES.md: {total} imagens")
+
+
+if __name__ == "__main__":
+    main()

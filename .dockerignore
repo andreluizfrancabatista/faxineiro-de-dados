@@ -1,0 +1,10 @@
+node_modules
+dist
+public/pyodide
+.git
+tests
+tools/solucoes
+__pycache__
+.pytest_cache
+*.md
+!README.md
