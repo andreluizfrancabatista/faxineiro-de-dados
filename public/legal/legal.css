@@ -1,0 +1,35 @@
+/* Faxineiro de Dados - páginas de privacidade e termos de uso (mesma identidade do jogo). */
+@font-face { font-family: 'Oswald'; src: url('../fonts/oswald-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root { --papel: #f3e6c9; --tinta: #2a2420; --tinta-suave: #5b4e43; --verde: #2f7d4a; --vermelho: #c8412f; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; color: var(--tinta); line-height: 1.6;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  background-color: var(--papel);
+  background-image: radial-gradient(rgba(47, 125, 74, 0.10) 1.2px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+.legal {
+  position: relative; max-width: 820px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem);
+  background: #fbf3df; border: 1px solid rgba(42, 36, 32, 0.25); border-radius: 6px;
+  box-shadow: 4px 6px 0 rgba(42, 36, 32, 0.2);
+}
+.legal::before, .legal::after {
+  content: ''; position: absolute; width: 22px; height: 22px;
+  background: linear-gradient(135deg, var(--tinta) 50%, transparent 50%); opacity: 0.85;
+}
+.legal::before { top: -3px; left: -3px; }
+.legal::after { bottom: -3px; right: -3px; transform: rotate(180deg); }
+h1, h2 { font-family: 'Oswald', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2; }
+h1 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); color: var(--vermelho); margin: 0.6rem 0 0.2rem; }
+h2 { font-size: 1.15rem; color: var(--verde); margin: 2rem 0 0.5rem; padding-top: 0.8rem; border-top: 3px double rgba(91, 78, 67, 0.4); }
+a { color: var(--verde); }
+a:focus-visible { outline: 3px solid #f2b33d; outline-offset: 2px; }
+ul { padding-left: 1.3rem; }
+li + li { margin-top: 0.3rem; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; background: rgba(42, 36, 32, 0.08); padding: 0.05em 0.35em; border-radius: 4px; }
+.dim { color: var(--tinta-suave); font-size: 0.9rem; }

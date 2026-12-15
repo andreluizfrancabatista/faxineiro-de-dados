@@ -388,3 +388,13 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ------------------------------------------------------------ janelas modais (conteúdo longo) */
+.modal { max-height: 90vh; overflow-y: auto; }
+.modal-titulo { margin-bottom: 0.8rem; }
+.modal-corpo h3 { margin: 1.6rem 0 0.4rem; padding-top: 1rem; border-top: 1px dashed rgba(42, 36, 32, 0.3); }
+.modal-corpo h3:first-of-type { margin-top: 0.4rem; padding-top: 0; border-top: none; }
+.modal-corpo p { margin: 0.3rem 0 0.6rem; }
+.modal-corpo .btn { margin: 0.5rem 0.6rem 0.5rem 0; }
+.modal-corpo textarea { display: block; margin-bottom: 0.3rem; }
+.modal-corpo .pequeno { margin-top: 1.4rem; }
