@@ -10,6 +10,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arte import ARTE  # noqa: E402
 
+DEST = Path(__file__).resolve().parent.parent / "public" / "assets"
+
+
+def feita(item):
+    """A imagem já tem arte final (existe e não é placeholder)?"""
+    caminho = DEST / item["caminho"]
+    if not caminho.exists():
+        return False
+    from PIL import Image
+    try:
+        with Image.open(caminho) as im:
+            return "faxineiro:placeholder" not in im.info
+    except OSError:
+        return False
+
 RAIZ = Path(__file__).resolve().parent.parent
 
 CABECALHO = r'''# Faxineiro de Dados - sprites e arte
@@ -20,6 +35,10 @@ do arquivo e as dimensões). Para a arte aparecer, basta **substituir o arquivo 
 
 Total: **{total} imagens** ({jogo} usadas no jogo + {refs} folhas de referência de personagens, que não
 aparecem no jogo).
+
+**Progresso da arte: {feitas} de {total} prontas, {faltam} pendentes.** Na coluna Status, ✅ indica imagem já
+gerada e processada e ⬜ indica placeholder. Esta marcação é atualizada sozinha sempre que você roda
+`python3 tools/ajustar_arte.py`.
 
 ## Como usar este arquivo (fluxo com o Gemini)
 
@@ -43,7 +62,7 @@ aparecem no jogo).
    - encaixa nas dimensões finais sem distorcer e grava o PNG em `public/assets/`;
    - move o original para `arte/originais/` (para refazer depois, se precisar).
 
-   No fim, mostra quantas imagens ainda são placeholder. `python3 tools/ajustar_arte.py --pendentes` lista
+   No fim, marca no SPRITES.md as imagens prontas (✅) e mostra quantas ainda são placeholder. `python3 tools/ajustar_arte.py --pendentes` lista
    quais são.
 6. Confira no jogo, faça commit e push e, na VPS, `git pull && docker compose up -d --build`.
 
@@ -137,30 +156,35 @@ def celula(txt):
 def main():
     total = len(ARTE)
     refs = sum(1 for a in ARTE if "referencia" in a["caminho"])
-    linhas = [CABECALHO.format(total=total, jogo=total - refs, refs=refs)]
+    status = {a["caminho"]: feita(a) for a in ARTE}
+    feitas = sum(status.values())
+    linhas = [CABECALHO.format(total=total, jogo=total - refs, refs=refs, feitas=feitas, faltam=total - feitas)]
     usados = set()
     for prefixo, titulo in SECOES.items():
         itens = [a for a in ARTE if a["caminho"].startswith(prefixo) and a["caminho"] not in usados
                  and (prefixo or "/" not in a["caminho"])]
         if not itens:
             continue
-        linhas.append(f"### {titulo}\n")
-        linhas.append("| Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |")
-        linhas.append("|---|---|---|---|---|---|---|")
+        prontas = sum(status[a["caminho"]] for a in itens)
+        linhas.append(f"### {titulo} ({prontas} de {len(itens)} prontas)\n")
+        linhas.append("| Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |")
+        linhas.append("|---|---|---|---|---|---|---|---|")
         for a in itens:
             usados.add(a["caminho"])
             nome = a["caminho"].split("/")[-1]
             formato = "PNG transparente" if a["transparente"] else "PNG opaco"
-            linhas.append(f"| `{nome}` | `public/assets/{a['caminho']}` | {a['largura']} × {a['altura']} | {formato} | "
+            marca = "✅" if status[a["caminho"]] else "⬜"
+            linhas.append(f"| {marca} | `{nome}` | `public/assets/{a['caminho']}` | {a['largura']} × {a['altura']} | {formato} | "
                           f"{celula(a['onde'])} | {celula(a['oque'])} | {celula(a['prompt'])} |")
         linhas.append("")
-    linhas.append("---\n\n## D. Lista resumida (arquivo e dimensões)\n")
+    linhas.append("---\n\n## D. Lista resumida (arquivo e dimensões; [x] = pronta)\n")
     linhas.append("```text")
     for a in ARTE:
-        linhas.append(f"{a['caminho']:<45} {a['largura']}x{a['altura']}{'  (transparente)' if a['transparente'] else ''}")
+        marca = "[x]" if status[a["caminho"]] else "[ ]"
+        linhas.append(f"{marca} {a['caminho']:<45} {a['largura']}x{a['altura']}{'  (transparente)' if a['transparente'] else ''}")
     linhas.append("```\n")
     (RAIZ / "SPRITES.md").write_text("\n".join(linhas), encoding="utf-8")
-    print(f"SPRITES.md: {total} imagens")
+    print(f"SPRITES.md atualizado: {feitas} de {total} imagens prontas.")
 
 
 if __name__ == "__main__":

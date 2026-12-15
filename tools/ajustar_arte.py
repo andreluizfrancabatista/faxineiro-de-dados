@@ -16,7 +16,8 @@ FLUXO
        - grava o PNG em public/assets/<pasta>/<nome>.png;
        - move o original para arte/originais/ (para refazer depois, se precisar).
      Depois, ajusta também os PNGs que já estão em public/assets/ mas fora do
-     tamanho (por exemplo, os que passaram pelo remove.bg do Canva).
+     tamanho (por exemplo, os que passaram pelo remove.bg do Canva) e atualiza a
+     marcação de imagens prontas (✅/⬜) no SPRITES.md.
   3. Confira o resultado no jogo e faça commit e push.
 
 OPÇÕES
@@ -243,6 +244,9 @@ def main():
             print(f"  ?   nome não reconhecido: {arq.name}{dica} - ficou em {arq.parent.relative_to(RAIZ)}/")
         print(f"{len(feitos)} imagem(ns) processada(s).")
 
+    if not args.pendentes:
+        import gerar_sprites_md
+        gerar_sprites_md.main()   # atualiza a marcação ✅/⬜ do SPRITES.md
     falta = pendentes()
     print(f"Ainda são placeholder: {len(falta)} de {len(ARTE)} imagens.")
     if args.pendentes:
