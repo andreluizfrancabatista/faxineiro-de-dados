@@ -7,22 +7,39 @@ do arquivo e as dimensões). Para a arte aparecer, basta **substituir o arquivo 
 Total: **124 imagens** (116 usadas no jogo + 8 folhas de referência de personagens, que não
 aparecem no jogo).
 
-## Como usar este arquivo
+## Como usar este arquivo (fluxo com o Gemini)
 
-1. Cole o **guia de estilo** (seção A) no começo da conversa com o ChatGPT ou o Gemini, ou antes de cada prompt.
-2. Gere primeiro as **folhas de referência** dos personagens (seção B) e anexe a folha certa em todas as
-   gerações seguintes daquele personagem.
-3. Para cada imagem da lista (seção C), cole o prompt em inglês. A linha em português diz o que a imagem deve
-   mostrar, para você conferir o resultado.
-4. Salve com o **nome exato** da tabela, na pasta indicada, e rode o ajuste automático:
+1. Abra uma conversa nova no Gemini e cole o **guia de estilo** (seção A) **uma vez só**, no começo. Ele vale
+   para a conversa inteira. Use uma conversa por personagem ou por grupo de imagens parecidas.
+2. Gere primeiro a **folha de referência** do personagem (seção B) e anexe-a nas gerações seguintes dele.
+3. Cole o prompt da imagem (seção C) e gere. A linha em português diz o que a imagem deve mostrar, para você
+   conferir o resultado.
+4. Baixe o JPEG com o **nome final do arquivo** (por exemplo `valdir-neutro.jpeg` ou `clube-07.jpg`) na pasta
+   **`arte/entrada/`** da raiz do projeto (fora de `public/`). Não precisa tirar o fundo nem escolher a pasta
+   certa: o nome basta.
+5. Ao terminar um lote, rode:
    ```bash
-   pip install pillow
+   pip install pillow numpy      # uma vez
    python3 tools/ajustar_arte.py
    ```
-   Ele encaixa cada imagem nas dimensões finais sem distorcer (recorte central nas opacas; redução e
-   centralização nas transparentes, com personagens alinhados embaixo) e tira o fundo verde `#00FF00` das
-   imagens que devem ser transparentes. Não mexe em imagens que já estão no tamanho certo.
-5. Commit, push e, na VPS, `git pull && docker compose up -d --build`.
+   Para cada arquivo de `arte/entrada/`, o script:
+   - descobre o destino pelo nome;
+   - nas imagens transparentes, tira o fundo verde `#00FF00` e o contorno esverdeado do JPEG (roupas verdes
+     dentro do personagem ficam intactas: só some o verde ligado às bordas e o verde puro);
+   - encaixa nas dimensões finais sem distorcer e grava o PNG em `public/assets/`;
+   - move o original para `arte/originais/` (para refazer depois, se precisar).
+
+   No fim, mostra quantas imagens ainda são placeholder. `python3 tools/ajustar_arte.py --pendentes` lista
+   quais são.
+6. Confira no jogo, faça commit e push e, na VPS, `git pull && docker compose up -d --build`.
+
+**Se sobrar fundo verde ou o recorte comer parte do personagem:** refaça a partir do original, mudando a
+tolerância (padrão 70; menor remove mais verde):
+```bash
+python3 tools/ajustar_arte.py --refazer valdir-neutro --tolerancia 55
+```
+O remove.bg do Canva continua funcionando: um PNG já transparente salvo direto em `public/assets/` é só
+redimensionado.
 
 Se apagar um arquivo por engano, `python3 tools/gerar_placeholders.py` recria o placeholder (sem sobrescrever a
 arte que já existe). A lista de imagens fica em `tools/arte.py`; este arquivo é gerado por
@@ -71,9 +88,9 @@ DO NOT:
 - **Ravi e ORBI** já existem no Normaliza Aí. Se quiser que fiquem iguais, anexe também a arte do Normaliza Aí
   como referência (o estilo muda para o de figurinha retrô; o personagem continua o mesmo).
 - **Mesma conversa, mesma sessão:** gere as expressões de um personagem na mesma conversa, uma depois da outra.
-- **Fundo transparente:** peça "transparent background (PNG with alpha)". Se a ferramenta não gerar
-  transparência, os prompts já pedem **fundo liso verde #00FF00**, que o `tools/ajustar_arte.py` remove. Evite
-  verde puro nas roupas e objetos desses personagens.
+- **Fundo transparente:** o Gemini não gera transparência; os prompts já pedem **fundo liso verde #00FF00**,
+  que o `tools/ajustar_arte.py` remove. Roupas verde-escuras (como a camisa do Tamanduá) não são afetadas, mas
+  evite verde puro e muito claro nas roupas e objetos.
 - **Dimensões:** gere numa proporção compatível e deixe o script reduzir. Retratos 360 × 440 (≈ 4:5, gere em
   1024 × 1280 ou 4:5); figurinhas 240 × 320 (3:4, gere em 768 × 1024 ou 3:4); fundos 1920 × 1080 (16:9);
   capas 600 × 820 (≈ 3:4); molduras 264 × 344; ícones 64 × 64 (gere em 512 × 512, 1:1); logo 1200 × 400 (3:1);

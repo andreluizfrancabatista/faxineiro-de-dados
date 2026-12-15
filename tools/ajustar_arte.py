@@ -1,42 +1,121 @@
 """
-Faxineiro de Dados - ajusta a arte gerada às dimensões finais.
+Faxineiro de Dados - transforma a arte gerada (JPEG do Gemini) nos arquivos do jogo.
 
-Para cada imagem de tools/arte.py que existir em public/assets/:
-  - se a imagem deve ser TRANSPARENTE e veio sem transparência, remove o fundo
-    verde #00FF00 (com tolerância) e suaviza a borda;
-  - encaixa nas dimensões finais SEM distorcer: imagens opacas são recortadas
-    pelo centro (cobrem tudo); transparentes são reduzidas e centralizadas
-    (personagens alinhados embaixo);
-  - não mexe em placeholders nem em imagens que já estão no tamanho certo.
+FLUXO
+  1. Gere a imagem no Gemini e baixe com o NOME FINAL do arquivo, em qualquer
+     formato (.jpeg, .jpg, .png ou .webp), na pasta arte/entrada/.
+     Ex.: arte/entrada/valdir-neutro.jpeg, arte/entrada/clube-07.jpg
+     Não precisa escolher a pasta certa: o nome basta.
+  2. Rode:  python3 tools/ajustar_arte.py
+     Para cada arquivo da entrada, o script:
+       - descobre o destino pelo nome (lista em tools/arte.py);
+       - nas imagens que devem ser TRANSPARENTES, remove o fundo verde #00FF00
+         (inclusive o contorno esverdeado que a compressão JPEG deixa);
+       - encaixa nas dimensões finais sem distorcer (opacas: recorte central;
+         transparentes: reduzidas e centralizadas, personagens alinhados embaixo);
+       - grava o PNG em public/assets/<pasta>/<nome>.png;
+       - move o original para arte/originais/ (para refazer depois, se precisar).
+     Depois, ajusta também os PNGs que já estão em public/assets/ mas fora do
+     tamanho (por exemplo, os que passaram pelo remove.bg do Canva).
+  3. Confira o resultado no jogo e faça commit e push.
 
-Uso: python3 tools/ajustar_arte.py      (requer: pip install pillow)
+OPÇÕES
+  --refazer nome1 nome2 ...  reprocessa a partir de arte/originais/ (ex.: depois de
+                             mudar a tolerância do verde)
+  --tolerancia N             quão verde um pixel precisa ser para contar como fundo
+                             (padrão 70; diminua se sobrar fundo verde, aumente se o
+                             recorte "comer" partes verdes na borda do personagem).
+                             Roupas verdes DENTRO do personagem nunca somem: só o
+                             verde ligado às bordas da imagem é removido.
+  --pendentes                só lista as imagens que ainda são placeholders
+
+Folhas de referência (*-referencia) só são convertidas para PNG, sem recorte:
+elas não aparecem no jogo, servem para anexar nas gerações seguintes.
+
+Requer Pillow e NumPy:  pip install pillow numpy
 """
+import argparse
+import difflib
+import shutil
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arte import ARTE  # noqa: E402
 
-DEST = Path(__file__).resolve().parent.parent / "public" / "assets"
+RAIZ = Path(__file__).resolve().parent.parent
+DEST = RAIZ / "public" / "assets"
+ENTRADA = RAIZ / "arte" / "entrada"
+ORIGINAIS = RAIZ / "arte" / "originais"
+# pastas antigas/alternativas que também são lidas (e esvaziadas)
+ENTRADAS_EXTRAS = [RAIZ / "public" / "arte" / "entrada"]
+EXTENSOES = {".jpg", ".jpeg", ".png", ".webp"}
+MARCA_PLACEHOLDER = "faxineiro:placeholder"
+
+POR_NOME = {Path(a["caminho"]).stem: a for a in ARTE}
 
 
-def tirar_verde(img, tol=90):
-    img = img.convert("RGBA")
-    px = img.load()
-    for y in range(img.height):
-        for x in range(img.width):
-            r, g, b, a = px[x, y]
-            if g > 150 and g - max(r, b) > tol:
-                px[x, y] = (0, 0, 0, 0)
-            elif g > max(r, b) + 30:  # borda esverdeada: puxa o verde para baixo
-                px[x, y] = (r, max(r, b), b, a)
-    alfa = img.getchannel("A").filter(ImageFilter.GaussianBlur(0.6))
-    img.putalpha(alfa)
-    return img
+def eh_placeholder(caminho):
+    try:
+        with Image.open(caminho) as im:
+            return MARCA_PLACEHOLDER in im.info
+    except OSError:
+        return True
 
 
+# ------------------------------------------------------------ fundo verde
+def tirar_verde(img, tolerancia=70):
+    """
+    Remove o fundo verde-chroma (pensado para JPEG do Gemini).
+
+    Some o verde ligado à borda da imagem (preenchimento a partir das bordas) e
+    o verde puro em qualquer lugar (vãos entre braço e corpo); roupas e objetos
+    verdes mais escuros dentro do personagem ficam intactos. Numa faixa fina
+    em volta do recorte, a borda fica semitransparente e perde o tom esverdeado
+    que a compressão JPEG deixa.
+    """
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    excesso = g - np.maximum(r, b)          # quanto o verde passa do maior entre vermelho e azul
+    chroma = (excesso >= tolerancia) & (g > 150)
+
+    # 1. fundo = pixels de verde-chroma conectados à borda
+    mascara = Image.fromarray(np.where(chroma, 255, 0).astype(np.uint8), "L").copy()  # copy: fromarray pode ser só leitura
+    w, h = mascara.size
+    m = mascara.load()
+    bordas = [(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)] + \
+             [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)]
+    for xy in bordas:
+        if m[xy] == 255:
+            ImageDraw.floodfill(mascara, xy, 128)
+    # verde PURO (como #00FF00) também é fundo mesmo se estiver "preso", por
+    # exemplo no vão entre o braço e o corpo; verdes de roupa são bem mais escuros
+    puro = (g >= 200) & (r <= 90) & (b <= 90)
+    fundo = (np.asarray(mascara) == 128) | puro
+
+    # 2. faixa de transição: 3 px em volta do fundo
+    faixa_img = Image.fromarray(np.where(fundo, 255, 0).astype(np.uint8), "L").filter(ImageFilter.MaxFilter(7))
+    faixa = (np.asarray(faixa_img) == 255) & ~fundo
+
+    macio = tolerancia * 0.3
+    frac = np.clip((excesso - macio) / (tolerancia - macio), 0, 1)
+    alfa = np.full(r.shape, 255, dtype=np.float32)
+    alfa[fundo] = 0
+    alfa[faixa] = 255 * (1 - frac[faixa])
+    g2 = g.copy()
+    tira = faixa & (excesso > 0)
+    g2[tira] = np.maximum(r, b)[tira]       # remove o "vazamento" de verde na borda
+
+    rgba = np.dstack([r, g2, b, alfa]).clip(0, 255).astype(np.uint8)
+    out = Image.fromarray(rgba, "RGBA")
+    out.putalpha(out.getchannel("A").filter(ImageFilter.GaussianBlur(0.6)))
+    return out
+
+
+# ------------------------------------------------------------ encaixe
 def encaixar(img, w, h, transparente, embaixo):
     if not transparente:
         img = img.convert("RGB")
@@ -44,9 +123,10 @@ def encaixar(img, w, h, transparente, embaixo):
         img = img.resize((round(img.width * esc), round(img.height * esc)), Image.LANCZOS)
         x, y = (img.width - w) // 2, (img.height - h) // 2
         return img.crop((x, y, x + w, y + h))
-    bbox = img.getbbox()
-    if bbox:
-        img = img.crop(bbox)
+    img = img.convert("RGBA")
+    caixa = img.getchannel("A").point(lambda a: 255 if a > 16 else 0).getbbox()
+    if caixa:
+        img = img.crop(caixa)
     esc = min(w / img.width, h / img.height)
     img = img.resize((max(1, round(img.width * esc)), max(1, round(img.height * esc))), Image.LANCZOS)
     tela = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -56,24 +136,118 @@ def encaixar(img, w, h, transparente, embaixo):
     return tela
 
 
-def main():
-    n = 0
+def processar(img, item, tolerancia):
+    w, h, transp = item["largura"], item["altura"], item["transparente"]
+    if "referencia" in item["caminho"]:
+        return img.convert("RGB")  # só converte: não aparece no jogo
+    if transp:
+        tem_alfa = img.mode in ("RGBA", "LA") and img.getextrema()[-1][0] < 255
+        if not tem_alfa:
+            img = tirar_verde(img, tolerancia)
+    embaixo = item["caminho"].startswith("personagens/")
+    return encaixar(img, w, h, transp, embaixo)
+
+
+def salvar(img, item):
+    destino = DEST / item["caminho"]
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    img.save(destino, optimize=True)
+    return destino
+
+
+# ------------------------------------------------------------ etapas
+def da_entrada(tolerancia):
+    feitos, desconhecidos = [], []
+    pastas = [ENTRADA] + [p for p in ENTRADAS_EXTRAS if p.exists()]
+    for pasta in pastas:
+        if not pasta.exists():
+            continue
+        for arq in sorted(pasta.iterdir()):
+            if arq.suffix.lower() not in EXTENSOES:
+                continue
+            item = POR_NOME.get(arq.stem)
+            if not item:
+                desconhecidos.append(arq)
+                continue
+            with Image.open(arq) as im:
+                im.load()
+                destino = salvar(processar(im, item, tolerancia), item)
+            ORIGINAIS.mkdir(parents=True, exist_ok=True)
+            for antigo in ORIGINAIS.glob(arq.stem + ".*"):
+                antigo.unlink()
+            shutil.move(str(arq), ORIGINAIS / arq.name)
+            feitos.append(destino.relative_to(RAIZ))
+    return feitos, desconhecidos
+
+
+def refazer(nomes, tolerancia):
+    feitos = []
+    for nome in nomes:
+        item = POR_NOME.get(nome)
+        origs = list(ORIGINAIS.glob(nome + ".*"))
+        if not item or not origs:
+            print(f"  ! sem original para {nome} em arte/originais/")
+            continue
+        with Image.open(origs[0]) as im:
+            im.load()
+            feitos.append(salvar(processar(im, item, tolerancia), item).relative_to(RAIZ))
+    return feitos
+
+
+def ja_em_assets(tolerancia):
+    """PNGs colocados direto em public/assets/ (ex.: saídos do Canva) fora do tamanho."""
+    feitos = []
     for item in ARTE:
         caminho = DEST / item["caminho"]
-        if not caminho.exists():
+        if not caminho.exists() or "referencia" in item["caminho"]:
             continue
-        img = Image.open(caminho)
-        w, h, transp = item["largura"], item["altura"], item["transparente"]
-        precisa_alfa = transp and img.mode != "RGBA"
-        if img.size == (w, h) and not precisa_alfa:
-            continue
-        if transp and (img.mode != "RGBA" or img.getextrema()[3][0] == 255):
-            img = tirar_verde(img)
-        embaixo = item["caminho"].startswith("personagens/") and "referencia" not in item["caminho"]
-        encaixar(img, w, h, transp, embaixo).save(caminho)
-        n += 1
-        print("ajustada:", item["caminho"])
-    print(f"{n} imagem(ns) ajustada(s)")
+        with Image.open(caminho) as im:
+            im.load()
+            if im.size == (item["largura"], item["altura"]):
+                continue
+            img = processar(im, item, tolerancia)
+        salvar(img, item)
+        feitos.append(caminho.relative_to(RAIZ))
+    # originais em JPEG deixados por engano dentro de public/assets/
+    for arq in DEST.rglob("*"):
+        if arq.suffix.lower() in {".jpg", ".jpeg", ".webp"} and arq.stem in POR_NOME:
+            ORIGINAIS.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(arq), ORIGINAIS / arq.name)
+            print(f"  movido para arte/originais/: {arq.relative_to(RAIZ)}")
+    return feitos
+
+
+def pendentes():
+    return [a for a in ARTE if not (DEST / a["caminho"]).exists() or eh_placeholder(DEST / a["caminho"])]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--refazer", nargs="+", metavar="NOME")
+    ap.add_argument("--tolerancia", type=int, default=70)
+    ap.add_argument("--pendentes", action="store_true")
+    args = ap.parse_args()
+
+    if not args.pendentes:
+        if args.refazer:
+            feitos = refazer(args.refazer, args.tolerancia)
+            desconhecidos = []
+        else:
+            feitos, desconhecidos = da_entrada(args.tolerancia)
+            feitos += ja_em_assets(args.tolerancia)
+        for f in feitos:
+            print(f"  ok  {f}")
+        for arq in desconhecidos:
+            sugestao = difflib.get_close_matches(arq.stem, POR_NOME, n=1)
+            dica = f" (você quis dizer {sugestao[0]}?)" if sugestao else ""
+            print(f"  ?   nome não reconhecido: {arq.name}{dica} - ficou em {arq.parent.relative_to(RAIZ)}/")
+        print(f"{len(feitos)} imagem(ns) processada(s).")
+
+    falta = pendentes()
+    print(f"Ainda são placeholder: {len(falta)} de {len(ARTE)} imagens.")
+    if args.pendentes:
+        for a in falta:
+            print(f"  {Path(a['caminho']).stem}")
 
 
 if __name__ == "__main__":

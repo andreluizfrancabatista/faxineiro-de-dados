@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from PIL.PngImagePlugin import PngInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arte import ARTE  # noqa: E402
@@ -71,7 +72,9 @@ def main():
         if destino.exists() and not forcar:
             continue
         destino.parent.mkdir(parents=True, exist_ok=True)
-        placeholder(item).save(destino)
+        info = PngInfo()
+        info.add_text("faxineiro:placeholder", "1")  # tools/ajustar_arte.py usa isso para listar o que falta
+        placeholder(item).save(destino, pnginfo=info)
         n += 1
     print(f"{n} placeholders gerados ({len(ARTE)} imagens na lista)")
 

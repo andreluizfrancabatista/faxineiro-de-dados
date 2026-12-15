@@ -86,6 +86,7 @@ faxineiro-de-dados/
 │  ├─ assets/                  arte (placeholders até a arte final; veja SPRITES.md)
 │  ├─ legal/                   política de privacidade e termos de uso
 │  └─ fonts/                   Oswald, Atkinson Hyperlegible, JetBrains Mono (+ licenças OFL)
+├─ arte/                       entrada/ (JPEGs do Gemini a processar) e originais/ (já processados)
 ├─ tools/
 │  ├─ gerar_datasets.py        gera os CSVs visíveis e ocultos (semente fixa)
 │  ├─ gerar_esperados.py       roda as soluções de referência e grava os esperados
@@ -93,7 +94,7 @@ faxineiro-de-dados/
 │  ├─ baixar_pyodide.py        baixa o Pyodide e copia só o necessário
 │  ├─ arte.py                  lista única de todas as imagens (dimensões, prompts)
 │  ├─ gerar_placeholders.py    cria os PNGs provisórios
-│  ├─ ajustar_arte.py          encaixa a arte gerada nas dimensões finais (e tira o fundo verde)
+│  ├─ ajustar_arte.py          arte/entrada/*.jpeg → PNG no tamanho certo, sem o fundo verde
 │  └─ gerar_sprites_md.py      gera SPRITES.md a partir de arte.py
 └─ tests/
    ├─ test_fases.py            todas as soluções nos dois datasets + diagnósticos
@@ -451,6 +452,11 @@ Toda a arte usa **placeholders** (retângulo com o nome do arquivo e as dimensõ
 final em `public/assets/` **com o mesmo nome e as mesmas dimensões**. Guia de estilo, paletas e os prompts de
 cada imagem: [SPRITES.md](SPRITES.md).
 
+- **Fluxo:** baixe o JPEG do Gemini com o nome final em `arte/entrada/` e rode `python3 tools/ajustar_arte.py`.
+  Ele tira o fundo verde (só o ligado às bordas e o verde puro, preservando roupas verdes), encaixa nas
+  dimensões finais, grava o PNG em `public/assets/` e move o original para `arte/originais/`. Opções:
+  `--pendentes` (lista o que ainda é placeholder), `--refazer NOME ... [--tolerancia N]`. A pasta `arte/` fica
+  no git, mas não vai para a imagem Docker (`.dockerignore`).
 - A lista de imagens fica em `tools/arte.py` (fonte única). `python tools/gerar_sprites_md.py` regenera a tabela
   do SPRITES.md; `python tools/gerar_placeholders.py` cria só os placeholders que faltam (não sobrescreve a sua
   arte; use `--forcar` para recriar todos).
