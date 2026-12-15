@@ -9,7 +9,7 @@
  * Enquanto o placeholder estiver aqui, nada é carregado nem enviado.
  */
 export const CONFIG_UMAMI = {
-  websiteId: 'COLOQUE-AQUI-O-WEBSITE-ID',
+  websiteId: 'ff50d4dd-107b-4ac4-9d25-e91da4a67860',
   scriptUrl: 'https://stats.andrebatista.dev.br/script.js',
   // só conta acessos vindos deste domínio (testes locais não entram nas estatísticas)
   domains: 'andrebatista.dev.br'
