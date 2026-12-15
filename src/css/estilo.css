@@ -69,6 +69,8 @@ img.arte { display: block; max-width: 100%; height: auto; }
 .pular { position: absolute; left: -999px; top: 0; background: var(--tinta); color: var(--papel); padding: 0.5rem 1rem; z-index: 100; }
 .pular:focus { left: 0.5rem; }
 :focus-visible { outline: 3px solid var(--sec); outline-offset: 2px; }
+/* o foco programático no conteúdo (acessibilidade ao trocar de tela) não deve desenhar borda */
+#conteudo:focus, #conteudo:focus-visible { outline: none; }
 .pequeno { font-size: 0.85rem; }
 .iniciando { padding: 2rem; font-family: var(--fonte-titulo); }
 
@@ -144,7 +146,12 @@ img.arte { display: block; max-width: 100%; height: auto; }
 .capa-titulo { top: 6%; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; font-style: italic; }
 .capa-subtitulo { bottom: 5%; font-size: 1.05rem; background: rgba(200, 65, 47, 0.9); padding: 0.2rem; text-shadow: none; }
 .sinopse { font-size: 0.95rem; }
-.progresso-capa { font-family: var(--fonte-titulo); text-transform: uppercase; color: var(--prim); }
+.progresso-capa {
+  font-family: var(--fonte-titulo); text-transform: uppercase; font-size: 1rem; color: var(--prim);
+  background: none; border: none; padding: 0.2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
+}
+.progresso-capa:hover { color: var(--acento); }
+.carregamento.sumindo { transition: opacity 1.5s ease, transform 1.5s ease; opacity: 0; transform: scale(0.95); }
 .rodape { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-top: 2rem; font-size: 0.9rem; }
 
 /* ------------------------------------------------------------ carregamento */

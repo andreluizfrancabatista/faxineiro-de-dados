@@ -40,3 +40,12 @@ test('tradução de erros comuns', () => {
   assert.equal(traduzirErro({ tipo: 'AttributeError', mensagem: "'Series' object has no attribute 'strip'" }).params.metodo, 'strip');
   assert.equal(traduzirErro({ tipo: 'Xyz', mensagem: '' }).chave, 'erros.generico');
 });
+
+test('figurinhas numeradas 1..36 na ordem em que aparecem nas páginas do álbum', () => {
+  const ind = JSON.parse(readFileSync(new URL('public/fases/indice.json', raiz)));
+  for (const n of ind.narrativas) {
+    const porId = Object.fromEntries(n.figurinhas.map((f) => [f.id, f.numero]));
+    const ordem = n.paginas.flat().map((id) => porId[id]);
+    assert.deepEqual(ordem, Array.from({ length: n.figurinhas.length }, (_, i) => i + 1));
+  }
+});

@@ -156,10 +156,12 @@ STICKER = ("Vintage football-sticker style illustration, portrait orientation 3:
 
 for narr in ("clube", "vega3"):
     for i, (nome, p) in enumerate(FIG[narr], start=1):
-        add(f"figurinhas/{narr}-{i:02d}.png", 240, 320, False, f"álbum {narr}, espaço nº {i}", f"Figurinha: {nome}",
+        fase = (i + 1) // 2
+        add(f"figurinhas/{narr}-{i:02d}.png", 240, 320, False, f"álbum {narr}, nº {(fase - 1) * 3 + (2 - i % 2)} (fase {fase})",
+            f"Figurinha: {nome}",
             STICKER + p + ".")
     for i, (nome, p) in enumerate(FIG[narr + "-b"], start=1):
-        add(f"figurinhas/{narr}-b{i:02d}.png", 240, 320, False, f"álbum {narr}, figurinha brilhante da fase {i}",
+        add(f"figurinhas/{narr}-b{i:02d}.png", 240, 320, False, f"álbum {narr}, nº {i * 3} (brilhante da fase {i})",
             f"Figurinha BRILHANTE: {nome}",
             STICKER + p + ". Special edition card: add a subtle metallic foil feel with radiating light rays behind the "
             "subject and a few sparkles (no text).")

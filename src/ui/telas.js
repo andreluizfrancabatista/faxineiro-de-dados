@@ -13,6 +13,7 @@ import { carregamento, figurinha, estrelas, tabelaLiga, painelColonia, retrato }
 import { simular, estrelasPorRodada, RODADA_INICIAL, TAMANDUA } from '../narrativa/liga.js';
 import { painel } from '../narrativa/colonia.js';
 import { URL_PRIVACIDADE, URL_TERMOS } from './aviso-privacidade.js';
+import { motor } from '../motor/executor.js';
 import { apagarTudo, ehPersistente, todosOsDados } from '../armazenamento.js';
 import { aceitouEstatisticas, registrarEscolha } from '../consentimento.js';
 import { CONFIG_UMAMI } from '../analytics-config.js';
@@ -32,25 +33,38 @@ function pagina(classe, ...filhos) {
 
 /* ================================================================ título */
 export function telaTitulo(raiz, irPara) {
-  const carga = carregamento({ compacto: true });
-  aoSair(carga.destruir);
+  // Barra de carregamento do Python: só aparece enquanto o motor ainda está
+  // baixando; some sozinha quando ele fica pronto.
+  let carga = null;
+  if (motor.estado !== 'pronto') {
+    carga = carregamento({ compacto: true });
+    const tirar = motor.aoMudar(() => {
+      if (motor.estado !== 'pronto' || !carga) return;
+      tirar();
+      const el = carga.el;
+      el.classList.add('sumindo');
+      setTimeout(() => { el.remove(); }, 1800);
+    });
+    aoSair(() => { tirar(); carga.destruir(); });
+  }
   const cartoes = narrativas().map((n) => {
     const feitas = P.quantasConcluidas(n.id);
+    const abrir = () => {
+      P.marcarUltima(n.id);
+      registrar('narrativa_escolhida', { narrativa: n.id });
+      irPara(`#/${n.id}`);
+    };
     return h('article', { class: ['capa-album', `capa-${n.id}`] },
       h('button', {
         type: 'button', class: 'capa-botao', 'aria-label': `${t(`narrativas.${n.id}.titulo`)}: ${t('titulo.comecar')}`,
-        onClick: () => {
-          P.marcarUltima(n.id);
-          registrar('narrativa_escolhida', { narrativa: n.id });
-          irPara(`#/${n.id}`);
-        }
+        onClick: abrir
       },
       imagem(n.capa, ''),
       h('span', { class: 'capa-titulo' }, t(`narrativas.${n.id}.titulo`)),
       h('span', { class: 'capa-subtitulo' }, t(`narrativas.${n.id}.subtitulo`))),
       h('p', { class: 'sinopse' }, t(`narrativas.${n.id}.sinopse`)),
-      h('p', { class: 'progresso-capa' },
-        feitas ? t('titulo.continuarAlbum', { feitas }) : t('titulo.comecar')));
+      h('button', { type: 'button', class: 'progresso-capa', onClick: abrir },
+        `${feitas ? t('titulo.continuarAlbum', { feitas }) : t('titulo.comecar')} →`));
   });
   raiz.replaceChildren(pagina('tela-titulo',
     h('header', { class: 'titulo-topo' },
@@ -60,7 +74,7 @@ export function telaTitulo(raiz, irPara) {
       h('p', { class: 'sobre' }, t('titulo.sobre'))),
     h('h2', { class: 'escolha' }, t('titulo.escolha')),
     h('div', { class: 'capas' }, ...cartoes),
-    carga.el,
+    carga ? carga.el : null,
     rodape(irPara)));
 }
 
