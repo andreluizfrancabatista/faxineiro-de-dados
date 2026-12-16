@@ -5,9 +5,10 @@ FLUXO
   1. Gere a imagem no Gemini e baixe com o NOME FINAL do arquivo, em qualquer
      formato (.jpeg, .jpg, .png ou .webp), na pasta arte/entrada/.
      Ex.: arte/entrada/valdir-neutro.jpeg, arte/entrada/clube-07.jpg
-     Não precisa escolher a pasta certa: o nome basta. (arte/figurinhas/ também
-     é lida, se preferir separar as figurinhas; arte/substituicoes/ também,
-     para trocar uma imagem que já existe: o original antigo é substituído.)
+     Não precisa escolher a pasta certa: o nome basta. Qualquer outra subpasta
+     de arte/ também é lida (arte/novas/, arte/figurinhas/, arte/substituicoes/...),
+     menos arte/originais/. Uma imagem com o nome de outra que já existe a
+     substitui, e o original antigo é trocado pelo novo.
   2. Rode:  python3 tools/ajustar_arte.py
      Para cada arquivo da entrada, o script:
        - descobre o destino pelo nome (lista em tools/arte.py);
@@ -244,7 +245,11 @@ def salvar(img, item):
 # ------------------------------------------------------------ etapas
 def da_entrada(tolerancia):
     feitos, desconhecidos = [], []
-    pastas = [ENTRADA] + [p for p in ENTRADAS_EXTRAS if p.exists()]
+    # arte/entrada/ e QUALQUER outra subpasta de arte/ (novas, figurinhas, substituicoes...),
+    # menos arte/originais/, que guarda o que já foi processado
+    outras = sorted(p for p in (RAIZ / "arte").iterdir() if p.is_dir() and p not in (ENTRADA, ORIGINAIS)) \
+        if (RAIZ / "arte").exists() else []
+    pastas = [ENTRADA] + outras + [p for p in ENTRADAS_EXTRAS if p.exists()]
     for pasta in pastas:
         if not pasta.exists():
             continue
