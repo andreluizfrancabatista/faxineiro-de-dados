@@ -6,7 +6,8 @@ FLUXO
      formato (.jpeg, .jpg, .png ou .webp), na pasta arte/entrada/.
      Ex.: arte/entrada/valdir-neutro.jpeg, arte/entrada/clube-07.jpg
      Não precisa escolher a pasta certa: o nome basta. (arte/figurinhas/ também
-     é lida, se preferir separar as figurinhas.)
+     é lida, se preferir separar as figurinhas; arte/substituicoes/ também,
+     para trocar uma imagem que já existe: o original antigo é substituído.)
   2. Rode:  python3 tools/ajustar_arte.py
      Para cada arquivo da entrada, o script:
        - descobre o destino pelo nome (lista em tools/arte.py);
@@ -57,7 +58,7 @@ DEST = RAIZ / "public" / "assets"
 ENTRADA = RAIZ / "arte" / "entrada"
 ORIGINAIS = RAIZ / "arte" / "originais"
 # pastas antigas/alternativas que também são lidas (e esvaziadas)
-ENTRADAS_EXTRAS = [RAIZ / "public" / "arte" / "entrada", RAIZ / "arte" / "figurinhas"]
+ENTRADAS_EXTRAS = [RAIZ / "public" / "arte" / "entrada", RAIZ / "arte" / "figurinhas", RAIZ / "arte" / "substituicoes"]
 EXTENSOES = {".jpg", ".jpeg", ".png", ".webp"}
 MARCA_PLACEHOLDER = "faxineiro:placeholder"
 
