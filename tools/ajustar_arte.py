@@ -5,7 +5,8 @@ FLUXO
   1. Gere a imagem no Gemini e baixe com o NOME FINAL do arquivo, em qualquer
      formato (.jpeg, .jpg, .png ou .webp), na pasta arte/entrada/.
      Ex.: arte/entrada/valdir-neutro.jpeg, arte/entrada/clube-07.jpg
-     Não precisa escolher a pasta certa: o nome basta.
+     Não precisa escolher a pasta certa: o nome basta. (arte/figurinhas/ também
+     é lida, se preferir separar as figurinhas.)
   2. Rode:  python3 tools/ajustar_arte.py
      Para cada arquivo da entrada, o script:
        - descobre o destino pelo nome (lista em tools/arte.py);
@@ -13,6 +14,8 @@ FLUXO
          (inclusive o contorno esverdeado que a compressão JPEG deixa); se o
          fundo não for verde mas for liso (ex.: creme atrás de um ícone), remove
          a área dessa cor ligada às bordas;
+       - nas figurinhas, apara a borda creme que o Gemini às vezes desenha (o
+         jogo já põe a moldura);
        - encaixa nas dimensões finais sem distorcer (opacas: recorte central;
          transparentes: reduzidas e centralizadas, personagens alinhados embaixo);
        - grava o PNG em public/assets/<pasta>/<nome>.png;
@@ -54,7 +57,7 @@ DEST = RAIZ / "public" / "assets"
 ENTRADA = RAIZ / "arte" / "entrada"
 ORIGINAIS = RAIZ / "arte" / "originais"
 # pastas antigas/alternativas que também são lidas (e esvaziadas)
-ENTRADAS_EXTRAS = [RAIZ / "public" / "arte" / "entrada"]
+ENTRADAS_EXTRAS = [RAIZ / "public" / "arte" / "entrada", RAIZ / "arte" / "figurinhas"]
 EXTENSOES = {".jpg", ".jpeg", ".png", ".webp"}
 MARCA_PLACEHOLDER = "faxineiro:placeholder"
 
@@ -182,6 +185,40 @@ def encaixar(img, w, h, transparente, embaixo):
     return tela
 
 
+def aparar_moldura_creme(img, max_frac=0.09):
+    """
+    Figurinhas: o Gemini às vezes desenha uma borda creme em volta da ilustração.
+    Como o jogo já põe a moldura, essa borda é aparada (linhas/colunas das pontas
+    que são creme e quase lisas; no máximo 9% de cada lado). Céu azul não é creme.
+    """
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+
+    def creme(linha):
+        r, g, b = linha[:, 0], linha[:, 1], linha[:, 2]
+        eh = (r > 170) & (r - b > 12) & (r >= g - 5)
+        return eh.mean() > 0.85 and linha.std(axis=0).max() < 30
+
+    def contar(seq):
+        n = 0
+        for linha in seq:
+            if not creme(linha):
+                break
+            n += 1
+        return n
+
+    h, w = a.shape[:2]
+    lim_h, lim_w = int(h * max_frac), int(w * max_frac)
+    topo = min(lim_h, contar(a[i] for i in range(h)))
+    baixo = min(lim_h, contar(a[h - 1 - i] for i in range(h)))
+    esq = min(lim_w, contar(a[:, j] for j in range(w)))
+    dir_ = min(lim_w, contar(a[:, w - 1 - j] for j in range(w)))
+    # borda costuma ter um filete escuro logo depois do creme: corta mais 1% junto
+    extra_h, extra_w = (int(h * 0.01) if topo or baixo else 0), (int(w * 0.01) if esq or dir_ else 0)
+    caixa = (esq + (extra_w if esq else 0), topo + (extra_h if topo else 0),
+             w - dir_ - (extra_w if dir_ else 0), h - baixo - (extra_h if baixo else 0))
+    return img.crop(caixa) if caixa != (0, 0, w, h) else img
+
+
 def processar(img, item, tolerancia):
     w, h, transp = item["largura"], item["altura"], item["transparente"]
     if "referencia" in item["caminho"]:
@@ -190,6 +227,8 @@ def processar(img, item, tolerancia):
         tem_alfa = img.mode in ("RGBA", "LA") and img.getextrema()[-1][0] < 255
         if not tem_alfa:
             img = tirar_fundo(img, tolerancia)
+    if item["caminho"].startswith("figurinhas/"):
+        img = aparar_moldura_creme(img)
     embaixo = item["caminho"].startswith("personagens/")
     return encaixar(img, w, h, transp, embaixo)
 
