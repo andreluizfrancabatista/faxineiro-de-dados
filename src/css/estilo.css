@@ -113,8 +113,8 @@ img.arte { display: block; max-width: 100%; height: auto; }
   border-radius: 6px; padding: 1rem; box-shadow: var(--sombra);
 }
 .cromo::before, .cromo::after, .cantoneira::before, .cantoneira::after {
-  content: ''; position: absolute; width: 18px; height: 18px; pointer-events: none;
-  background: linear-gradient(135deg, var(--tinta) 50%, transparent 50%); opacity: 0.85;
+  content: ''; position: absolute; width: 22px; height: 22px; pointer-events: none;
+  background: url('/assets/ui/cantoneira.png') center / contain no-repeat;
 }
 .cromo::before { top: -3px; left: -3px; }
 .cromo::after { bottom: -3px; right: -3px; transform: rotate(180deg); }
@@ -124,7 +124,7 @@ img.arte { display: block; max-width: 100%; height: auto; }
 
 /* ------------------------------------------------------------ título */
 .tela-titulo { text-align: center; }
-.titulo-topo .logo { margin: 0.5rem auto 0; max-width: min(620px, 90vw); }
+.titulo-topo .logo { margin: 0.5rem auto 0; max-width: min(420px, 80vw); }
 .subtitulo { font-family: var(--fonte-titulo); font-size: 1.25rem; text-transform: uppercase; color: var(--acento); margin: 0.3rem 0; }
 .sobre { max-width: 60ch; margin: 0 auto 1rem; }
 .escolha { margin-top: 1rem; }
@@ -200,8 +200,8 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
 .cromo-fase.feita { background: linear-gradient(160deg, #fbf3df 60%, color-mix(in srgb, var(--sec) 30%, #fbf3df)); }
 .cromo-fase.bloqueada { opacity: 0.55; border-style: dashed; box-shadow: none; }
 .cromo-fase-corpo { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
-.cromo-fase::after { content: ''; position: absolute; bottom: -3px; right: -3px; width: 18px; height: 18px;
-  background: linear-gradient(-45deg, var(--tinta) 50%, transparent 50%); opacity: 0.85; }
+.cromo-fase::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 22px; height: 22px;
+  background: url('/assets/ui/cantoneira.png') center / contain no-repeat; transform: rotate(180deg); }
 .cromo-fase.bloqueada::after { display: none; }
 .conteudo-fase { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: 0.8rem; color: var(--acento); }
 .titulo-fase { font-size: 1rem; line-height: 1.2; }
@@ -374,7 +374,7 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
 .aviso-privacidade p { margin: 0; flex: 1 1 320px; }
 .aviso-privacidade .acoes { margin: 0; }
 
-.modo-teste::before {
+.modo-teste::after {
   content: 'MODO DE TESTE'; position: fixed; top: 0; right: 0; z-index: 99; background: var(--vermelho); color: #fff;
   font-family: var(--fonte-titulo); padding: 0.1rem 0.6rem; font-size: 0.75rem;
 }
@@ -405,3 +405,23 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
 .modal-corpo .btn { margin: 0.5rem 0.6rem 0.5rem 0; }
 .modal-corpo textarea { display: block; margin-bottom: 0.3rem; }
 .modal-corpo .pequeno { margin-top: 1.4rem; }
+
+/* ------------------------------------------------------------ fundos de cada tela (arte de public/assets) */
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+body[data-tela="titulo"]::before {
+  background: linear-gradient(rgba(243, 230, 201, 0.80), rgba(243, 230, 201, 0.80)),
+              url('/assets/fundos/titulo.png') center / cover no-repeat;
+}
+body[data-tela="mapa"][data-narrativa="clube"]::before,
+body[data-tela="album"][data-narrativa="clube"]::before { background: url('/assets/ui/textura-pagina-clube.png') center / cover no-repeat; }
+body[data-tela="mapa"][data-narrativa="vega3"]::before,
+body[data-tela="album"][data-narrativa="vega3"]::before { background: url('/assets/ui/textura-pagina-vega3.png') center / cover no-repeat; }
+body[data-tela="fase"][data-narrativa="clube"]::before {
+  background: linear-gradient(rgba(243, 230, 201, 0.86), rgba(243, 230, 201, 0.86)),
+              url('/assets/fundos/clube-fase.png') center / cover no-repeat;
+}
+body[data-tela="fase"][data-narrativa="vega3"]::before {
+  background: linear-gradient(rgba(243, 230, 201, 0.86), rgba(243, 230, 201, 0.86)),
+              url('/assets/fundos/vega3-fase.png') center / cover no-repeat;
+}
+.creditos .logo { max-width: 320px; }

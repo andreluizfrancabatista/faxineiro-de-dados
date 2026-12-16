@@ -40,6 +40,8 @@ function rotear() {
     document.querySelectorAll('dialog.resultado').forEach((d) => d.close());
     const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const [a, b, c] = partes;
+    // qual tela está aberta (o CSS usa para escolher o fundo: título, mapa, álbum, fase...)
+    document.body.dataset.tela = !a ? 'titulo' : a === 'creditos' ? 'creditos' : (b || 'mapa');
     try {
       if (!a) { delete document.body.dataset.narrativa; telaTitulo(raiz, irPara); }
       else if (a === 'creditos') { delete document.body.dataset.narrativa; telaCreditos(raiz); }

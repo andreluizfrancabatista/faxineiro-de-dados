@@ -10,7 +10,9 @@ FLUXO
      Para cada arquivo da entrada, o script:
        - descobre o destino pelo nome (lista em tools/arte.py);
        - nas imagens que devem ser TRANSPARENTES, remove o fundo verde #00FF00
-         (inclusive o contorno esverdeado que a compressão JPEG deixa);
+         (inclusive o contorno esverdeado que a compressão JPEG deixa); se o
+         fundo não for verde mas for liso (ex.: creme atrás de um ícone), remove
+         a área dessa cor ligada às bordas;
        - encaixa nas dimensões finais sem distorcer (opacas: recorte central;
          transparentes: reduzidas e centralizadas, personagens alinhados embaixo);
        - grava o PNG em public/assets/<pasta>/<nome>.png;
@@ -116,6 +118,49 @@ def tirar_verde(img, tolerancia=70):
     return out
 
 
+def cor_da_borda(img):
+    """Cor mediana da moldura de 4 px da imagem (o fundo, quando é liso)."""
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    borda = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
+    return np.median(borda, axis=0)
+
+
+def tirar_fundo_liso(img, cor, tolerancia=38):
+    """
+    Remove um fundo liso de qualquer cor (ex.: o creme que o Gemini põe atrás dos
+    ícones): some só a área dessa cor LIGADA às bordas, com borda suave.
+    """
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    dist = np.sqrt(((a - cor) ** 2).sum(axis=2))
+    perto = dist <= tolerancia
+    mascara = Image.fromarray(np.where(perto, 255, 0).astype(np.uint8), "L").copy()
+    w, h = mascara.size
+    m = mascara.load()
+    for xy in [(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)] + \
+              [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)]:
+        if m[xy] == 255:
+            ImageDraw.floodfill(mascara, xy, 128)
+    fundo = np.asarray(mascara) == 128
+    faixa = (np.asarray(Image.fromarray(np.where(fundo, 255, 0).astype(np.uint8), "L")
+                        .filter(ImageFilter.MaxFilter(5))) == 255) & ~fundo
+    alfa = np.full(dist.shape, 255, dtype=np.float32)
+    alfa[fundo] = 0
+    alfa[faixa] = np.clip((dist[faixa] - tolerancia) / tolerancia, 0, 1) * 255
+    rgba = np.dstack([a, alfa]).clip(0, 255).astype(np.uint8)
+    out = Image.fromarray(rgba, "RGBA")
+    out.putalpha(out.getchannel("A").filter(ImageFilter.GaussianBlur(0.6)))
+    return out
+
+
+def tirar_fundo(img, tolerancia):
+    """Fundo verde-chroma (padrão dos prompts) ou, se não for verde, o fundo liso da cor das bordas."""
+    cor = cor_da_borda(img)
+    r, g, b = cor
+    if g - max(r, b) >= tolerancia:
+        return tirar_verde(img, tolerancia)
+    return tirar_fundo_liso(img, cor)
+
+
 # ------------------------------------------------------------ encaixe
 def encaixar(img, w, h, transparente, embaixo):
     if not transparente:
@@ -144,7 +189,7 @@ def processar(img, item, tolerancia):
     if transp:
         tem_alfa = img.mode in ("RGBA", "LA") and img.getextrema()[-1][0] < 255
         if not tem_alfa:
-            img = tirar_verde(img, tolerancia)
+            img = tirar_fundo(img, tolerancia)
     embaixo = item["caminho"].startswith("personagens/")
     return encaixar(img, w, h, transp, embaixo)
 

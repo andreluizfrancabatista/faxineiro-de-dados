@@ -223,8 +223,8 @@ for nome, oque, p in [
 ]:
     add(f"icones/{nome}.png", 64, 64, True, "botões e mensagens da tela da fase", oque,
         f"Flat retro icon of {p}, thick dark outline, two flat colors from the palette, halftone shading, centered.")
-add("logo.png", 1200, 400, True, "tela inicial e créditos", "Logo do jogo (pode ter o texto \"Faxineiro de Dados\")",
-    "Retro sports-album logo: the words \"FAXINEIRO DE DADOS\" in a bold condensed italic sports typeface, cream "
+add("logo.png", 1000, 750, True, "tela inicial e créditos", "Logo do jogo (pode ter o texto \"Faxineiro de Dados\")",
+    "Retro sports-album logo, 4:3 composition: the words \"FAXINEIRO DE DADOS\" in a bold condensed italic sports typeface, cream "
     "letters with a red outline and drop shadow, a broom sweeping spreadsheet cells behind the words. "
     "Exception to the no-text rule: this image must contain exactly this text, spelled correctly.")
 add("card-site.png", 1200, 630, False, "card do site pessoal e imagem de compartilhamento",

@@ -7,7 +7,7 @@ do arquivo e as dimensões). Para a arte aparecer, basta **substituir o arquivo 
 Total: **124 imagens** (116 usadas no jogo + 8 folhas de referência de personagens, que não
 aparecem no jogo).
 
-**Progresso da arte: 23 de 124 prontas, 101 pendentes.** Na coluna Status, ✅ indica imagem já
+**Progresso da arte: 52 de 124 prontas, 72 pendentes.** Na coluna Status, ✅ indica imagem já
 gerada e processada e ⬜ indica placeholder. Esta marcação é atualizada sozinha sempre que você roda
 `python3 tools/ajustar_arte.py`.
 
@@ -108,7 +108,7 @@ DO NOT:
 ## C. Lista completa
 
 
-### Personagens (pasta public/assets/personagens/) (23 de 28 prontas)
+### Personagens (pasta public/assets/personagens/) (28 de 28 prontas)
 
 | Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
 |---|---|---|---|---|---|---|---|
@@ -135,11 +135,11 @@ DO NOT:
 | ✅ | `ravi-neutro.png` | `public/assets/personagens/ravi-neutro.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Ravi, engenheiro da colônia (mesmo personagem do Normaliza Aí), expressão neutra | Ravi, the colony engineer: man in his thirties, short dark hair, light beard, grey engineer coveralls with tool belt, a wrench in the hand, friendly tired eyes. Calm neutral expression, slight friendly smile. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
 | ✅ | `ravi-comemorando.png` | `public/assets/personagens/ravi-comemorando.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Ravi, engenheiro da colônia (mesmo personagem do Normaliza Aí), expressão comemorando | Ravi, the colony engineer: man in his thirties, short dark hair, light beard, grey engineer coveralls with tool belt, a wrench in the hand, friendly tired eyes. Celebrating, big open smile, one fist raised. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
 | ✅ | `orbi-referencia.png` | `public/assets/personagens/orbi-referencia.png` | 1200 × 800 | PNG opaco | não aparece no jogo; serve para manter a consistência | FOLHA DE REFERÊNCIA: ORBI, a IA da colônia (mesma do Normaliza Aí) (frente, perfil, costas e 3 expressões) | Character reference sheet of ORBI, the colony's AI, depicted as a small floating spherical robot with one big round cyan screen-eye, white and orange casing, tiny antenna. Show the same character three times in full body: front view, side view and back view, plus three small head close-ups with different expressions along the bottom. Plain light cream background (#F3E6C9), even lighting, no text labels. |
-| ⬜ | `orbi-neutro.png` | `public/assets/personagens/orbi-neutro.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | ORBI, a IA da colônia (mesma do Normaliza Aí), expressão neutra | ORBI, the colony's AI, depicted as a small floating spherical robot with one big round cyan screen-eye, white and orange casing, tiny antenna. Calm neutral expression, slight friendly smile. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
-| ⬜ | `orbi-comemorando.png` | `public/assets/personagens/orbi-comemorando.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | ORBI, a IA da colônia (mesma do Normaliza Aí), expressão comemorando | ORBI, the colony's AI, depicted as a small floating spherical robot with one big round cyan screen-eye, white and orange casing, tiny antenna. Celebrating, big open smile, one fist raised. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
-| ⬜ | `nadir-referencia.png` | `public/assets/personagens/nadir-referencia.png` | 1200 × 800 | PNG opaco | não aparece no jogo; serve para manter a consistência | FOLHA DE REFERÊNCIA: Comandante Nadir, comandante da Vega-3 (frente, perfil, costas e 3 expressões) | Character reference sheet of Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Show the same character three times in full body: front view, side view and back view, plus three small head close-ups with different expressions along the bottom. Plain light cream background (#F3E6C9), even lighting, no text labels. |
-| ⬜ | `nadir-neutro.png` | `public/assets/personagens/nadir-neutro.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Comandante Nadir, comandante da Vega-3, expressão neutra | Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Calm neutral expression, slight friendly smile. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
-| ⬜ | `nadir-comemorando.png` | `public/assets/personagens/nadir-comemorando.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Comandante Nadir, comandante da Vega-3, expressão comemorando | Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Celebrating, big open smile, one fist raised. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
+| ✅ | `orbi-neutro.png` | `public/assets/personagens/orbi-neutro.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | ORBI, a IA da colônia (mesma do Normaliza Aí), expressão neutra | ORBI, the colony's AI, depicted as a small floating spherical robot with one big round cyan screen-eye, white and orange casing, tiny antenna. Calm neutral expression, slight friendly smile. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
+| ✅ | `orbi-comemorando.png` | `public/assets/personagens/orbi-comemorando.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | ORBI, a IA da colônia (mesma do Normaliza Aí), expressão comemorando | ORBI, the colony's AI, depicted as a small floating spherical robot with one big round cyan screen-eye, white and orange casing, tiny antenna. Celebrating, big open smile, one fist raised. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
+| ✅ | `nadir-referencia.png` | `public/assets/personagens/nadir-referencia.png` | 1200 × 800 | PNG opaco | não aparece no jogo; serve para manter a consistência | FOLHA DE REFERÊNCIA: Comandante Nadir, comandante da Vega-3 (frente, perfil, costas e 3 expressões) | Character reference sheet of Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Show the same character three times in full body: front view, side view and back view, plus three small head close-ups with different expressions along the bottom. Plain light cream background (#F3E6C9), even lighting, no text labels. |
+| ✅ | `nadir-neutro.png` | `public/assets/personagens/nadir-neutro.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Comandante Nadir, comandante da Vega-3, expressão neutra | Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Calm neutral expression, slight friendly smile. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
+| ✅ | `nadir-comemorando.png` | `public/assets/personagens/nadir-comemorando.png` | 360 × 440 | PNG transparente | cena da fase (balões de fala), mapa e telas de resultado | Comandante Nadir, comandante da Vega-3, expressão comemorando | Commander Nadir, a woman in her late forties, very short grey hair, navy commander uniform with orange shoulder stripes, calm and serious, arms crossed. Celebrating, big open smile, one fist raised. Half-body portrait, facing slightly left, centered, head and shoulders filling the upper two thirds, plain flat background in pure #00FF00 green for later removal (or transparent if supported). Use the attached reference sheet for consistency. |
 
 ### Figurinhas (pasta public/assets/figurinhas/) (0 de 72 prontas)
 
@@ -218,54 +218,54 @@ DO NOT:
 | ⬜ | `vega3-b11.png` | `public/assets/figurinhas/vega3-b11.png` | 240 × 320 | PNG opaco | álbum vega3, nº 33 (brilhante da fase 11) | Figurinha BRILHANTE: Escudo instalado | Vintage football-sticker style illustration, portrait orientation 3:4, full-bleed artwork with no border (the frame is added by the game), subject centered. crew in space suits installing hexagonal shield panels on a module. Special edition card: add a subtle metallic foil feel with radiating light rays behind the subject and a few sparkles (no text). |
 | ⬜ | `vega3-b12.png` | `public/assets/figurinhas/vega3-b12.png` | 240 × 320 | PNG opaco | álbum vega3, nº 36 (brilhante da fase 12) | Figurinha BRILHANTE: Vega-3 a salvo! | Vintage football-sticker style illustration, portrait orientation 3:4, full-bleed artwork with no border (the frame is added by the game), subject centered. the whole crew celebrating outside the domes under a calm starry sky. Special edition card: add a subtle metallic foil feel with radiating light rays behind the subject and a few sparkles (no text). |
 
-### Molduras, cantoneiras, texturas e pacotinho (pasta public/assets/ui/) (0 de 7 prontas)
+### Molduras, cantoneiras, texturas e pacotinho (pasta public/assets/ui/) (7 de 7 prontas)
 
 | Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `moldura-figurinha.png` | `public/assets/ui/moldura-figurinha.png` | 264 × 344 | PNG transparente | moldura de todas as figurinhas e cromos | Moldura de figurinha (centro vazio e transparente) | A vintage sticker card frame, 264x344 proportions, cream rounded border 12px with thin inner red line, slightly worn print texture, completely empty transparent center window. Flat front view, no text. |
-| ⬜ | `moldura-brilhante.png` | `public/assets/ui/moldura-brilhante.png` | 264 × 344 | PNG transparente | moldura das figurinhas brilhantes | Moldura metálica dourada (centro transparente) | A vintage sticker card frame with a shiny gold metallic foil border and subtle holographic rainbow sheen, empty transparent center window, flat front view, no text. |
-| ⬜ | `cantoneira.png` | `public/assets/ui/cantoneira.png` | 48 × 48 | PNG transparente | cantos das figurinhas coladas e dos painéis | Cantoneira de foto antiga (triângulo de papel) | A single old photo-corner mount, triangular, black paper with slight gloss, top-left corner orientation, flat. |
-| ⬜ | `textura-pagina-clube.png` | `public/assets/ui/textura-pagina-clube.png` | 512 × 512 | PNG opaco | fundo das páginas (narrativa do clube) | Textura de página de álbum (papel envelhecido, tons creme e verde) | Seamless tileable texture of aged album paper, cream with faint green halftone dot pattern, soft stains, no objects. |
-| ⬜ | `textura-pagina-vega3.png` | `public/assets/ui/textura-pagina-vega3.png` | 512 × 512 | PNG opaco | fundo das páginas (narrativa da Vega-3) | Textura de página de álbum (papel envelhecido, tons creme e azul-noite) | Seamless tileable texture of aged album paper, cream with faint navy-blue halftone dot pattern, soft stains, no objects. |
-| ⬜ | `pacotinho.png` | `public/assets/ui/pacotinho.png` | 300 × 420 | PNG transparente | tela de carregamento e ganho de figurinhas | Pacotinho de figurinhas fechado | A sealed paper sticker pack with crimped top and bottom edges, bright red and yellow with a halftone burst pattern and a simple broom-and-sparkle drawing, no text, front view. |
-| ⬜ | `pacotinho-aberto.png` | `public/assets/ui/pacotinho-aberto.png` | 300 × 420 | PNG transparente | tela de carregamento e ganho de figurinhas | Pacotinho aberto com figurinhas saindo | The same sticker pack torn open at the top with three blank sticker cards sliding out, front view, no text. |
+| ✅ | `moldura-figurinha.png` | `public/assets/ui/moldura-figurinha.png` | 264 × 344 | PNG transparente | moldura de todas as figurinhas e cromos | Moldura de figurinha (centro vazio e transparente) | A vintage sticker card frame, 264x344 proportions, cream rounded border 12px with thin inner red line, slightly worn print texture, completely empty transparent center window. Flat front view, no text. |
+| ✅ | `moldura-brilhante.png` | `public/assets/ui/moldura-brilhante.png` | 264 × 344 | PNG transparente | moldura das figurinhas brilhantes | Moldura metálica dourada (centro transparente) | A vintage sticker card frame with a shiny gold metallic foil border and subtle holographic rainbow sheen, empty transparent center window, flat front view, no text. |
+| ✅ | `cantoneira.png` | `public/assets/ui/cantoneira.png` | 48 × 48 | PNG transparente | cantos das figurinhas coladas e dos painéis | Cantoneira de foto antiga (triângulo de papel) | A single old photo-corner mount, triangular, black paper with slight gloss, top-left corner orientation, flat. |
+| ✅ | `textura-pagina-clube.png` | `public/assets/ui/textura-pagina-clube.png` | 512 × 512 | PNG opaco | fundo das páginas (narrativa do clube) | Textura de página de álbum (papel envelhecido, tons creme e verde) | Seamless tileable texture of aged album paper, cream with faint green halftone dot pattern, soft stains, no objects. |
+| ✅ | `textura-pagina-vega3.png` | `public/assets/ui/textura-pagina-vega3.png` | 512 × 512 | PNG opaco | fundo das páginas (narrativa da Vega-3) | Textura de página de álbum (papel envelhecido, tons creme e azul-noite) | Seamless tileable texture of aged album paper, cream with faint navy-blue halftone dot pattern, soft stains, no objects. |
+| ✅ | `pacotinho.png` | `public/assets/ui/pacotinho.png` | 300 × 420 | PNG transparente | tela de carregamento e ganho de figurinhas | Pacotinho de figurinhas fechado | A sealed paper sticker pack with crimped top and bottom edges, bright red and yellow with a halftone burst pattern and a simple broom-and-sparkle drawing, no text, front view. |
+| ✅ | `pacotinho-aberto.png` | `public/assets/ui/pacotinho-aberto.png` | 300 × 420 | PNG transparente | tela de carregamento e ganho de figurinhas | Pacotinho aberto com figurinhas saindo | The same sticker pack torn open at the top with three blank sticker cards sliding out, front view, no text. |
 
-### Capas dos álbuns (pasta public/assets/capas/) (0 de 2 prontas)
-
-| Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
-|---|---|---|---|---|---|---|---|
-| ⬜ | `album-clube.png` | `public/assets/capas/album-clube.png` | 600 × 820 | PNG opaco | tela inicial: escolha da narrativa do clube | Capa do álbum do clube (sem texto) | Cover of a 1980s football sticker album: an anteater mascot in a green-and-yellow jersey kicking a leather ball in a small stadium, bold diagonal sunburst background, no text or titles (the game adds them). |
-| ⬜ | `album-vega3.png` | `public/assets/capas/album-vega3.png` | 600 × 820 | PNG opaco | tela inicial: escolha da narrativa da Vega-3 | Capa do álbum da Vega-3 (sem texto) | Cover of a retro 1970s sci-fi sticker album: colony domes on a red rocky planet, a ringed planet and a small round robot (ORBI) in the sky, bold sunburst background, no text or titles. |
-
-### Fundos das telas (pasta public/assets/fundos/) (0 de 6 prontas)
+### Capas dos álbuns (pasta public/assets/capas/) (2 de 2 prontas)
 
 | Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `titulo.png` | `public/assets/fundos/titulo.png` | 1920 × 1080 | PNG opaco | Fundo da tela inicial | Fundo da tela inicial | Wide 16:9 background illustration: a cluttered desk seen from above with an open sticker album, loose stickers, a coffee mug and a laptop with spreadsheet colors (no readable text), warm lamp light. Keep the center calm and low-contrast; no text. |
-| ⬜ | `clube-fase.png` | `public/assets/fundos/clube-fase.png` | 1920 × 1080 | PNG opaco | Fundo das fases do clube | Fundo das fases do clube | Wide 16:9 background illustration: an amateur football club office: wooden walls, pennants, a trophy shelf, a chalkboard, soft focus, muted so text stays readable. Keep the center calm and low-contrast; no text. |
-| ⬜ | `vega3-fase.png` | `public/assets/fundos/vega3-fase.png` | 1920 × 1080 | PNG opaco | Fundo das fases da Vega-3 | Fundo das fases da Vega-3 | Wide 16:9 background illustration: interior of a space colony lab module: rounded walls, screens, plants in tubes, soft focus, muted so text stays readable. Keep the center calm and low-contrast; no text. |
-| ⬜ | `clube-final.png` | `public/assets/fundos/clube-final.png` | 1920 × 1080 | PNG opaco | Tela de vitória do clube | Tela de vitória do clube | Wide 16:9 background illustration: night stadium with floodlights, confetti and fireworks, the small trophy glowing on a podium. Keep the center calm and low-contrast; no text. |
-| ⬜ | `vega3-final.png` | `public/assets/fundos/vega3-final.png` | 1920 × 1080 | PNG opaco | Tela de vitória da Vega-3 | Tela de vitória da Vega-3 | Wide 16:9 background illustration: the colony domes after the storm, calm sky with aurora fading, crew silhouettes waving. Keep the center calm and low-contrast; no text. |
-| ⬜ | `creditos.png` | `public/assets/fundos/creditos.png` | 1920 × 1080 | PNG opaco | Fundo dos créditos | Fundo dos créditos | Wide 16:9 background illustration: an open sticker album with every slot filled, shot from above on a wooden table. Keep the center calm and low-contrast; no text. |
+| ✅ | `album-clube.png` | `public/assets/capas/album-clube.png` | 600 × 820 | PNG opaco | tela inicial: escolha da narrativa do clube | Capa do álbum do clube (sem texto) | Cover of a 1980s football sticker album: an anteater mascot in a green-and-yellow jersey kicking a leather ball in a small stadium, bold diagonal sunburst background, no text or titles (the game adds them). |
+| ✅ | `album-vega3.png` | `public/assets/capas/album-vega3.png` | 600 × 820 | PNG opaco | tela inicial: escolha da narrativa da Vega-3 | Capa do álbum da Vega-3 (sem texto) | Cover of a retro 1970s sci-fi sticker album: colony domes on a red rocky planet, a ringed planet and a small round robot (ORBI) in the sky, bold sunburst background, no text or titles. |
 
-### Ícones (pasta public/assets/icones/) (0 de 6 prontas)
+### Fundos das telas (pasta public/assets/fundos/) (6 de 6 prontas)
 
 | Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `executar.png` | `public/assets/icones/executar.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone executar (rodar código) | Flat retro icon of a play triangle, thick dark outline, two flat colors from the palette, halftone shading, centered. |
-| ⬜ | `validar.png` | `public/assets/icones/validar.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone validar | Flat retro icon of a checkmark inside a rubber stamp, thick dark outline, two flat colors from the palette, halftone shading, centered. |
-| ⬜ | `dica.png` | `public/assets/icones/dica.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone dica | Flat retro icon of a light bulb, thick dark outline, two flat colors from the palette, halftone shading, centered. |
-| ⬜ | `info.png` | `public/assets/icones/info.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone info do DataFrame | Flat retro icon of a small table grid with a magnifying glass, thick dark outline, two flat colors from the palette, halftone shading, centered. |
-| ⬜ | `sucesso.png` | `public/assets/icones/sucesso.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone sucesso | Flat retro icon of a star burst with a check, thick dark outline, two flat colors from the palette, halftone shading, centered. |
-| ⬜ | `erro.png` | `public/assets/icones/erro.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone erro | Flat retro icon of a smudge with an X, like an ink stain, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `titulo.png` | `public/assets/fundos/titulo.png` | 1920 × 1080 | PNG opaco | Fundo da tela inicial | Fundo da tela inicial | Wide 16:9 background illustration: a cluttered desk seen from above with an open sticker album, loose stickers, a coffee mug and a laptop with spreadsheet colors (no readable text), warm lamp light. Keep the center calm and low-contrast; no text. |
+| ✅ | `clube-fase.png` | `public/assets/fundos/clube-fase.png` | 1920 × 1080 | PNG opaco | Fundo das fases do clube | Fundo das fases do clube | Wide 16:9 background illustration: an amateur football club office: wooden walls, pennants, a trophy shelf, a chalkboard, soft focus, muted so text stays readable. Keep the center calm and low-contrast; no text. |
+| ✅ | `vega3-fase.png` | `public/assets/fundos/vega3-fase.png` | 1920 × 1080 | PNG opaco | Fundo das fases da Vega-3 | Fundo das fases da Vega-3 | Wide 16:9 background illustration: interior of a space colony lab module: rounded walls, screens, plants in tubes, soft focus, muted so text stays readable. Keep the center calm and low-contrast; no text. |
+| ✅ | `clube-final.png` | `public/assets/fundos/clube-final.png` | 1920 × 1080 | PNG opaco | Tela de vitória do clube | Tela de vitória do clube | Wide 16:9 background illustration: night stadium with floodlights, confetti and fireworks, the small trophy glowing on a podium. Keep the center calm and low-contrast; no text. |
+| ✅ | `vega3-final.png` | `public/assets/fundos/vega3-final.png` | 1920 × 1080 | PNG opaco | Tela de vitória da Vega-3 | Tela de vitória da Vega-3 | Wide 16:9 background illustration: the colony domes after the storm, calm sky with aurora fading, crew silhouettes waving. Keep the center calm and low-contrast; no text. |
+| ✅ | `creditos.png` | `public/assets/fundos/creditos.png` | 1920 × 1080 | PNG opaco | Fundo dos créditos | Fundo dos créditos | Wide 16:9 background illustration: an open sticker album with every slot filled, shot from above on a wooden table. Keep the center calm and low-contrast; no text. |
 
-### Logo, card do site e favicon (pasta public/assets/) (0 de 3 prontas)
+### Ícones (pasta public/assets/icones/) (6 de 6 prontas)
 
 | Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `logo.png` | `public/assets/logo.png` | 1200 × 400 | PNG transparente | tela inicial e créditos | Logo do jogo (pode ter o texto "Faxineiro de Dados") | Retro sports-album logo: the words "FAXINEIRO DE DADOS" in a bold condensed italic sports typeface, cream letters with a red outline and drop shadow, a broom sweeping spreadsheet cells behind the words. Exception to the no-text rule: this image must contain exactly this text, spelled correctly. |
-| ⬜ | `card-site.png` | `public/assets/card-site.png` | 1200 × 630 | PNG opaco | card do site pessoal e imagem de compartilhamento | Imagem do card (pode ter o título do jogo) | Promotional banner in retro sticker-album style: an open album with a few stickers (anteater mascot, robot ORBI, a broom), halftone background, and the title "Faxineiro de Dados" in condensed sports lettering on the left. |
-| ⬜ | `favicon.png` | `public/assets/favicon.png` | 64 × 64 | PNG transparente | aba do navegador | Favicon (vassoura sobre uma figurinha) | Tiny icon: a broom over a sticker card, very simple shapes, thick outline, readable at 16px. |
+| ✅ | `executar.png` | `public/assets/icones/executar.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone executar (rodar código) | Flat retro icon of a play triangle, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `validar.png` | `public/assets/icones/validar.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone validar | Flat retro icon of a checkmark inside a rubber stamp, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `dica.png` | `public/assets/icones/dica.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone dica | Flat retro icon of a light bulb, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `info.png` | `public/assets/icones/info.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone info do DataFrame | Flat retro icon of a small table grid with a magnifying glass, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `sucesso.png` | `public/assets/icones/sucesso.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone sucesso | Flat retro icon of a star burst with a check, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+| ✅ | `erro.png` | `public/assets/icones/erro.png` | 64 × 64 | PNG transparente | botões e mensagens da tela da fase | Ícone erro | Flat retro icon of a smudge with an X, like an ink stain, thick dark outline, two flat colors from the palette, halftone shading, centered. |
+
+### Logo, card do site e favicon (pasta public/assets/) (3 de 3 prontas)
+
+| Status | Arquivo | Caminho | Dimensões | Formato | Onde aparece | O que mostra | Prompt |
+|---|---|---|---|---|---|---|---|
+| ✅ | `logo.png` | `public/assets/logo.png` | 1000 × 750 | PNG transparente | tela inicial e créditos | Logo do jogo (pode ter o texto "Faxineiro de Dados") | Retro sports-album logo, 4:3 composition: the words "FAXINEIRO DE DADOS" in a bold condensed italic sports typeface, cream letters with a red outline and drop shadow, a broom sweeping spreadsheet cells behind the words. Exception to the no-text rule: this image must contain exactly this text, spelled correctly. |
+| ✅ | `card-site.png` | `public/assets/card-site.png` | 1200 × 630 | PNG opaco | card do site pessoal e imagem de compartilhamento | Imagem do card (pode ter o título do jogo) | Promotional banner in retro sticker-album style: an open album with a few stickers (anteater mascot, robot ORBI, a broom), halftone background, and the title "Faxineiro de Dados" in condensed sports lettering on the left. |
+| ✅ | `favicon.png` | `public/assets/favicon.png` | 64 × 64 | PNG transparente | aba do navegador | Favicon (vassoura sobre uma figurinha) | Tiny icon: a broom over a sticker card, very simple shapes, thick outline, readable at 16px. |
 
 ---
 
@@ -295,11 +295,11 @@ DO NOT:
 [x] personagens/ravi-neutro.png                   360x440  (transparente)
 [x] personagens/ravi-comemorando.png              360x440  (transparente)
 [x] personagens/orbi-referencia.png               1200x800
-[ ] personagens/orbi-neutro.png                   360x440  (transparente)
-[ ] personagens/orbi-comemorando.png              360x440  (transparente)
-[ ] personagens/nadir-referencia.png              1200x800
-[ ] personagens/nadir-neutro.png                  360x440  (transparente)
-[ ] personagens/nadir-comemorando.png             360x440  (transparente)
+[x] personagens/orbi-neutro.png                   360x440  (transparente)
+[x] personagens/orbi-comemorando.png              360x440  (transparente)
+[x] personagens/nadir-referencia.png              1200x800
+[x] personagens/nadir-neutro.png                  360x440  (transparente)
+[x] personagens/nadir-comemorando.png             360x440  (transparente)
 [ ] figurinhas/clube-01.png                       240x320
 [ ] figurinhas/clube-02.png                       240x320
 [ ] figurinhas/clube-03.png                       240x320
@@ -372,28 +372,28 @@ DO NOT:
 [ ] figurinhas/vega3-b10.png                      240x320
 [ ] figurinhas/vega3-b11.png                      240x320
 [ ] figurinhas/vega3-b12.png                      240x320
-[ ] ui/moldura-figurinha.png                      264x344  (transparente)
-[ ] ui/moldura-brilhante.png                      264x344  (transparente)
-[ ] ui/cantoneira.png                             48x48  (transparente)
-[ ] ui/textura-pagina-clube.png                   512x512
-[ ] ui/textura-pagina-vega3.png                   512x512
-[ ] ui/pacotinho.png                              300x420  (transparente)
-[ ] ui/pacotinho-aberto.png                       300x420  (transparente)
-[ ] capas/album-clube.png                         600x820
-[ ] capas/album-vega3.png                         600x820
-[ ] fundos/titulo.png                             1920x1080
-[ ] fundos/clube-fase.png                         1920x1080
-[ ] fundos/vega3-fase.png                         1920x1080
-[ ] fundos/clube-final.png                        1920x1080
-[ ] fundos/vega3-final.png                        1920x1080
-[ ] fundos/creditos.png                           1920x1080
-[ ] icones/executar.png                           64x64  (transparente)
-[ ] icones/validar.png                            64x64  (transparente)
-[ ] icones/dica.png                               64x64  (transparente)
-[ ] icones/info.png                               64x64  (transparente)
-[ ] icones/sucesso.png                            64x64  (transparente)
-[ ] icones/erro.png                               64x64  (transparente)
-[ ] logo.png                                      1200x400  (transparente)
-[ ] card-site.png                                 1200x630
-[ ] favicon.png                                   64x64  (transparente)
+[x] ui/moldura-figurinha.png                      264x344  (transparente)
+[x] ui/moldura-brilhante.png                      264x344  (transparente)
+[x] ui/cantoneira.png                             48x48  (transparente)
+[x] ui/textura-pagina-clube.png                   512x512
+[x] ui/textura-pagina-vega3.png                   512x512
+[x] ui/pacotinho.png                              300x420  (transparente)
+[x] ui/pacotinho-aberto.png                       300x420  (transparente)
+[x] capas/album-clube.png                         600x820
+[x] capas/album-vega3.png                         600x820
+[x] fundos/titulo.png                             1920x1080
+[x] fundos/clube-fase.png                         1920x1080
+[x] fundos/vega3-fase.png                         1920x1080
+[x] fundos/clube-final.png                        1920x1080
+[x] fundos/vega3-final.png                        1920x1080
+[x] fundos/creditos.png                           1920x1080
+[x] icones/executar.png                           64x64  (transparente)
+[x] icones/validar.png                            64x64  (transparente)
+[x] icones/dica.png                               64x64  (transparente)
+[x] icones/info.png                               64x64  (transparente)
+[x] icones/sucesso.png                            64x64  (transparente)
+[x] icones/erro.png                               64x64  (transparente)
+[x] logo.png                                      1000x750  (transparente)
+[x] card-site.png                                 1200x630
+[x] favicon.png                                   64x64  (transparente)
 ```
