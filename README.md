@@ -85,7 +85,8 @@ pode jogar a outra como revisão.
    "a coluna data_jogo ainda é do tipo texto"; "você removeu 37 linhas, mas só 5 eram inválidas").
 5. **Até 3 dicas progressivas**, a última quase uma explicação.
 6. **Pacotinho de figurinhas:** cada fase concluída rende 2 figurinhas; quem conclui **sem dicas** ganha uma
-   figurinha **brilhante** extra. O álbum de cada narrativa tem 36 espaços.
+   figurinha **brilhante** extra. O álbum de cada narrativa tem 36 espaços: as 24 figurinhas normais
+   nas páginas 1 a 4 e as 12 brilhantes nas páginas 5 e 6.
 
 ---
 

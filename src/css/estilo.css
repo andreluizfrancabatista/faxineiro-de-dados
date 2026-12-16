@@ -254,6 +254,8 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
   display: grid; grid-template-columns: repeat(3, minmax(120px, 220px)); gap: 1.5rem 2rem; justify-content: center;
   padding: 1.5rem; border: 3px double var(--tinta-suave); border-radius: 6px; background: rgba(255, 248, 232, 0.6);
 }
+.album-secao { font-family: var(--fonte-titulo); text-transform: uppercase; text-align: center; color: var(--ouro);
+  text-shadow: 1px 1px 0 var(--tinta); font-size: 1.05rem; margin: 0 0 0.8rem; }
 .album-navegacao { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
 .album-rotulo { font-family: var(--fonte-titulo); text-transform: uppercase; margin: 0; }
 

@@ -111,7 +111,8 @@
   "proxima": "Próxima página",
   "coladas": "{n} de {total} figurinhas coladas",
   "brilhante": "Brilhante",
-  "faltando": "Figurinha nº {n} (ainda não conquistada)"
+  "faltando": "Figurinha nº {n} (ainda não conquistada)",
+  "secaoBrilhantes": "Figurinhas brilhantes: cada uma é conquistada ao concluir uma fase sem usar dicas."
  },
  "fase": {
   "objetivo": "Objetivo",

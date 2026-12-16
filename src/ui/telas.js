@@ -141,11 +141,15 @@ export function telaAlbum(raiz, irPara, narr, paginaInicial = 0) {
   let atual = paginaInicial;
   const area = h('div', { class: 'album-pagina' });
   const rotulo = h('p', { class: 'album-rotulo', 'aria-live': 'polite' });
+  const aviso = h('p', { class: 'album-secao' });
   const ant = h('button', { type: 'button', class: 'btn', onClick: () => mostrar(atual - 1) }, `← ${t('album.anterior')}`);
   const prox = h('button', { type: 'button', class: 'btn', onClick: () => mostrar(atual + 1) }, `${t('album.proxima')} →`);
   function mostrar(i) {
     atual = Math.max(0, Math.min(info.paginas.length - 1, i));
     area.replaceChildren(...info.paginas[atual].map((id) => figurinha(porId[id], prog.figurinhas.includes(id))));
+    const soBrilhantes = info.paginas[atual].every((id) => porId[id].tipo === 'brilhante');
+    aviso.textContent = soBrilhantes ? t('album.secaoBrilhantes') : '';
+    aviso.hidden = !soBrilhantes;
     rotulo.textContent = t('album.pagina', { n: atual + 1, total: info.paginas.length });
     ant.disabled = atual === 0;
     prox.disabled = atual === info.paginas.length - 1;
@@ -155,6 +159,7 @@ export function telaAlbum(raiz, irPara, narr, paginaInicial = 0) {
       h('a', { href: `#/${narr}`, class: 'btn btn-fantasma' }, `← ${t('comum.voltar')}`),
       h('h1', {}, t('album.titulo'), h('small', {}, ` · ${t(`narrativas.${narr}.titulo`)}`)),
       h('span', { class: 'contagem' }, t('album.coladas', { n: prog.figurinhas.length, total: info.figurinhas.length }))),
+    aviso,
     area,
     h('div', { class: 'album-navegacao' }, ant, rotulo, prox)));
   mostrar(atual);
