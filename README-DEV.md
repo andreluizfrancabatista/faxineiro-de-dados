@@ -83,7 +83,7 @@ faxineiro-de-dados/
 │  ├─ fases/<narrativa>/<nn>/  fase.json, textos.pt-BR.json, dados-*.csv, esperado-*.json
 │  ├─ py/faxina/               executor.py, validador.py, jogo.py (rodam no Pyodide)
 │  ├─ pyodide/<versão>/        NÃO versionado: baixado por tools/baixar_pyodide.py
-│  ├─ assets/                  arte (placeholders até a arte final; veja SPRITES.md)
+│  ├─ assets/                  arte do jogo (PNG; veja SPRITES.md)
 │  ├─ legal/                   política de privacidade e termos de uso
 │  └─ fonts/                   Oswald, Atkinson Hyperlegible, JetBrains Mono (+ licenças OFL)
 ├─ arte/                       entrada/ (JPEGs do Gemini a processar) e originais/ (já processados)
@@ -448,7 +448,8 @@ Nenhum dado pessoal e nenhum código digitado.
 
 ## Sprites
 
-Toda a arte usa **placeholders** (retângulo com o nome do arquivo e as dimensões). Para trocar, salve a arte
+A arte está completa (124 imagens). Antes dela, cada arquivo era um **placeholder** (retângulo com o nome do
+arquivo e as dimensões). Para trocar uma imagem, salve a arte
 final em `public/assets/` **com o mesmo nome e as mesmas dimensões**. Guia de estilo, paletas e os prompts de
 cada imagem: [SPRITES.md](SPRITES.md).
 

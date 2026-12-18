@@ -22,6 +22,6 @@ Python com pandas, pytest e Pillow (`tools/` e `tests/`).
 Nenhum arquivo é carregado de CDN em tempo de execução: o Pyodide é baixado do GitHub Releases **no build da
 imagem Docker**, com o SHA-256 conferido, e servido pelo próprio container.
 
-**Arte:** gerada com inteligência artificial a partir dos prompts de `SPRITES.md` (até lá, placeholders).
+**Arte:** gerada com inteligência artificial (Gemini) a partir dos prompts de `SPRITES.md`.
 
 **Código e documentação:** escritos com o apoio do Claude (Anthropic), sob especificação e revisão do autor.
