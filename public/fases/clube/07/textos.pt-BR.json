@@ -21,12 +21,12 @@
   ],
   "dicas": [
     "pd.to_datetime converte textos em datas. Sem mais nada, ele tenta adivinhar o formato a partir da primeira linha.",
-    "errors=\"coerce\" transforma o que não é data em NaT. dayfirst=True avisa que o dia vem antes do mês.",
-    "Com formatos misturados, use format=\"mixed\": cada valor é interpretado separadamente."
+    "pd.to_datetime com errors=\"coerce\" transforma o que não é data em NaT. O parâmetro format diz o formato exato: \"%Y-%m-%d\" para aaaa-mm-dd e \"%d/%m/%Y\" para dd/mm/aaaa.",
+    "Cuidado com format=\"mixed\" e dayfirst=True: o pandas aplica o \"dia antes do mês\" também às datas aaaa-mm-dd e troca dia e mês sem aviso quando o dia vai até 12 (\"2026-05-03\" vira 5 de março). Converta cada formato separadamente e junte: iso = pd.to_datetime(col, format=\"%Y-%m-%d\", errors=\"coerce\"); br = pd.to_datetime(col.str.replace(\".\", \"/\").str.replace(\"-\", \"/\"), format=\"%d/%m/%Y\", errors=\"coerce\"); col = iso.fillna(br)."
   ],
   "mensagens": {
     "nat_demais": "data_jogo tem {n_df} datas vazias (NaT), mas só {n_esp} jogos estão \"a definir\". Algumas datas válidas viraram NaT: o pandas não entendeu todos os formatos.",
-    "dia_mes": "{n} datas não batem. Será que o dia e o mês foram trocados (05/04 virou 4 de maio)?"
+    "dia_mes": "{n} datas não batem: dia e mês foram trocados em alguma delas. Se você usou format=\"mixed\" com dayfirst=True, as datas aaaa-mm-dd com dia até 12 foram lidas ao contrário. Converta cada formato com o seu format."
   },
   "conclusao": "Calendário certo, treino leve na véspera. O Tamanduá venceu descansado pela primeira vez no ano."
 }

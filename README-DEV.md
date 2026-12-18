@@ -148,7 +148,7 @@ O `tests/test_fases.py` roda, para cada fase:
   muda no oculto;
 - que os textos têm todos os campos (3 dicas, comentários e mensagens referenciados existem, sem travessão);
 - casos de diagnóstico: solução chumbada pega no oculto, duplicatas por subconjunto, remoção exagerada,
-  `dtype`, datas sem `format="mixed"`, variável ausente, erro do Python com número da linha.
+  `dtype`, datas convertidas sem tratar os formatos, datas com `format="mixed"` e `dayfirst=True` (dia e mês trocados), variável ausente, erro do Python com número da linha.
 
 O hook `tests/pre-commit.sh` roda tudo antes de cada commit.
 

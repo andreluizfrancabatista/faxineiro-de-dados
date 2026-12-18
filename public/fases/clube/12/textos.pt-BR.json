@@ -28,7 +28,7 @@
   ],
   "dicas": [
     "Comece pelos nomes das colunas: df.columns tem espaços e acentos. Depois cuide de uma regra por vez e confira com info().",
-    "Revise as fases anteriores: drop_duplicates com keep, to_datetime com format=\"mixed\", str.replace para R$ e vírgula, replace com dicionário.",
+    "Revise as fases anteriores: drop_duplicates com keep, datas convertidas formato a formato (aaaa-mm-dd e dd/mm/aaaa) e juntadas com fillna, como na fase 7, str.replace para R$ e vírgula, replace com dicionário.",
     "Teste cada regra separadamente com describe() e value_counts() antes de juntar tudo."
   ],
   "conclusao": "Com a tabela limpa, a comissão viu o que a planilha suja escondia: entre os mais bem avaliados, Júlio Macedo, atacante, tinha nota 9,5 e pedia o menor salário. Inscrito na última hora, ele entrou no segundo tempo da final e participou do lance do título. Do último lugar à taça da Copa do Planalto: dados limpos também ganham campeonato."

@@ -62,7 +62,7 @@ pode jogar a outra como revisão.
 | 4 | Ausentes: decisão | escolher entre preencher com o valor anterior (`ffill`), marcar com uma coluna booleana ou remover, e justificar a escolha pelo uso dos dados | 20 min |
 | 5 | Duplicatas | distinguir duplicatas exatas de duplicatas por subconjunto de colunas (`duplicated`, `drop_duplicates` com `subset` e `keep`) | 20 min |
 | 6 | Tipos: números | converter números guardados como texto ("R$ 1.234,50", "1.315,4 kWh", "87%") com métodos `.str` e `astype` | 25 min |
-| 7 | Tipos: datas | converter datas em formatos misturados com `pd.to_datetime` (`format="mixed"`, `dayfirst`, `errors="coerce"`) | 20 min |
+| 7 | Tipos: datas | converter datas em formatos misturados com `pd.to_datetime`, um `format` exato por formato e `errors="coerce"`, juntando com `fillna` (e entender por que `format="mixed"` com `dayfirst=True` troca dia e mês em aaaa-mm-dd) | 20 min |
 | 8 | Texto | padronizar maiúsculas e minúsculas e espaços (`str.strip`, `str.lower`, `str.replace` com regex) | 15 min |
 | 9 | Categorias | unificar a mesma categoria escrita de várias formas (acentos, siglas, variações) com `replace`/`map` e `str.extract` | 25 min |
 | 10 | Valores impossíveis | aplicar regras de negócio com filtros booleanos e `clip` (idade negativa, 37 gols num jogo, temperatura abaixo do zero absoluto) | 20 min |

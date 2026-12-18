@@ -21,12 +21,12 @@
   ],
   "dicas": [
     "pd.to_datetime faz a conversão.",
-    "errors=\"coerce\" e dayfirst=True são seus amigos.",
-    "Com formatos misturados, format=\"mixed\"."
+    "pd.to_datetime com errors=\"coerce\" transforma o que não é data em NaT. O parâmetro format diz o formato exato: \"%Y-%m-%d\" para aaaa-mm-dd e \"%d/%m/%Y\" para dd/mm/aaaa.",
+    "Cuidado com format=\"mixed\" e dayfirst=True: o pandas aplica o \"dia antes do mês\" também às datas aaaa-mm-dd e troca dia e mês sem aviso quando o dia vai até 12 (\"2026-05-03\" vira 5 de março). Converta cada formato separadamente e junte: iso = pd.to_datetime(col, format=\"%Y-%m-%d\", errors=\"coerce\"); br = pd.to_datetime(col.str.replace(\".\", \"/\").str.replace(\"-\", \"/\"), format=\"%d/%m/%Y\", errors=\"coerce\"); col = iso.fillna(br)."
   ],
   "mensagens": {
     "nat_demais": "recebido_em tem {n_df} datas vazias (NaT), mas só {n_esp} pacotes têm \"SINAL PERDIDO\". O pandas não entendeu todos os formatos.",
-    "dia_mes": "{n} datas não batem. O dia e o mês foram trocados em algum formato?"
+    "dia_mes": "{n} datas não batem: dia e mês foram trocados em alguma delas. Se você usou format=\"mixed\" com dayfirst=True, as datas aaaa-mm-dd com dia até 12 foram lidas ao contrário. Converta cada formato com o seu format."
   },
   "conclusao": "Linha do tempo da sonda reconstruída: ela mandou o alerta de tempestade solar três dias antes. Ainda bem que agora sabemos ler."
 }

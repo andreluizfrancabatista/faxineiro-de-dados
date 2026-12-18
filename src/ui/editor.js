@@ -28,7 +28,9 @@ const PANDAS = [
   'read_csv', 'to_datetime', 'to_numeric', 'DataFrame', 'Series', 'NA', 'NaT', 'isna',
   // parâmetros comuns
   'subset=', 'keep=', 'inplace=', 'errors=', 'dayfirst=', 'format=', 'regex=', 'columns=', 'dtype=',
-  'decimal=', 'thousands=', 'sep=', 'how=', 'axis=', 'ascending='
+  'decimal=', 'thousands=', 'sep=', 'how=', 'axis=', 'ascending=',
+  // formatos de data mais comuns (um format exato por formato; veja a fase 7)
+  'format="%Y-%m-%d"', 'format="%d/%m/%Y"'
 ];
 
 function fonteCompletar(colunas, variaveis) {

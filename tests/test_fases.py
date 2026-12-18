@@ -184,3 +184,35 @@ def test_respostas_mudam_no_oculto(pasta):
     oc = json.loads((pasta / "esperado-principal-oculto.json").read_text())["valores"]
     for k in vis:
         assert vis[k] != oc[k], f"{k} igual nos dois datasets"
+
+
+@pytest.mark.parametrize("narr,num,col", [("clube", "07", "data_jogo"), ("vega3", "07", "recebido_em"),
+                                          ("clube", "12", "data_avaliacao"), ("vega3", "12", "data_leitura")])
+def test_datas_iso_com_dia_ate_12_saem_certas(narr, num, col):
+    """aaaa-mm-dd com dia <= 12 não pode ter dia e mês trocados no esperado."""
+    pasta = RAIZ / "public" / "fases" / narr / num
+    fase = json.loads((pasta / "fase.json").read_text())
+    for v in ("visivel", "oculto"):
+        bruto = pd.read_csv(pasta / f"dados-{v}.csv", dtype=str)
+        codigo = (SOLUCOES / narr / fase["esperados"][0]["solucao"]).read_text()
+        r = executar(codigo, fase["arquivo"], (pasta / f"dados-{v}.csv").read_text(), pasta="/tmp/faxina-teste")
+        df = r["ns"]["df"]
+        origem = {c for c in bruto.columns if c.strip().lower().startswith(col.split("_")[0][:4])} or {col}
+        coluna_bruta = bruto[[c for c in bruto.columns if c in origem or c.strip() in origem][0]]
+        verificadas = 0
+        for i, txt in coluna_bruta.items():
+            if isinstance(txt, str) and len(txt) == 10 and txt[4] == "-" and i in df.index:
+                esperado = pd.Timestamp(txt)
+                assert df.loc[i, col] == esperado, f"{v}: {txt} virou {df.loc[i, col]}"
+                verificadas += 1
+        assert verificadas > 0
+
+
+def test_mixed_com_dayfirst_e_reprovado():
+    pasta = RAIZ / "public" / "fases" / "clube" / "07"
+    fase, _, dados = carregar(pasta)
+    codigo = ('import pandas as pd\ndf = pd.read_csv("calendario.csv")\n'
+              'df["data_jogo"] = pd.to_datetime(df["data_jogo"], format="mixed", dayfirst=True, errors="coerce")\n')
+    r = tentar(codigo, fase, dados)
+    assert not r["aprovado"]
+    assert r["validacao"]["codigo"] == "dia_mes"
