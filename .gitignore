@@ -6,3 +6,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
+
+# Arte: originais já processados e folhas de referência ficam só na sua máquina
+arte/originais/
+arte/referencias/

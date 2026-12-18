@@ -39,7 +39,7 @@ export function mostrarResultado({ narr, num, cfg, textos, qualidade, figurinhas
   const proxima = info.fases[info.fases.indexOf(num) + 1];
 
   const pacote = h('div', { class: 'pacote-abrindo', 'aria-hidden': 'true' },
-    imagem('assets/ui/pacotinho-aberto.png', '', 'pacote'));
+    imagem('assets/ui/pacotinho-aberto.webp', '', 'pacote'));
   const cartas = h('div', { class: 'figurinhas-ganhas' },
     ...figurinhasGanhas.map((id, i) => {
       const el = figurinha(porId[id], true, { grande: true });

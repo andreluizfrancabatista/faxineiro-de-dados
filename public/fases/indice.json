@@ -10,12 +10,12 @@
     "tonhao",
     "celeste"
    ],
-   "capa": "assets/capas/album-clube.png",
+   "capa": "assets/capas/album-clube.webp",
    "fundos": {
-    "fase": "assets/fundos/clube-fase.png",
-    "final": "assets/fundos/clube-final.png"
+    "fase": "assets/fundos/clube-fase.webp",
+    "final": "assets/fundos/clube-final.webp"
    },
-   "textura": "assets/ui/textura-pagina-clube.png",
+   "textura": "assets/ui/textura-pagina-clube.webp",
    "fases": [
     "01",
     "02",
@@ -308,12 +308,12 @@
     "orbi",
     "nadir"
    ],
-   "capa": "assets/capas/album-vega3.png",
+   "capa": "assets/capas/album-vega3.webp",
    "fundos": {
-    "fase": "assets/fundos/vega3-fase.png",
-    "final": "assets/fundos/vega3-final.png"
+    "fase": "assets/fundos/vega3-fase.webp",
+    "final": "assets/fundos/vega3-final.webp"
    },
-   "textura": "assets/ui/textura-pagina-vega3.png",
+   "textura": "assets/ui/textura-pagina-vega3.webp",
    "fases": [
     "01",
     "02",

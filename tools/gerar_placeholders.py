@@ -68,13 +68,21 @@ def main():
     forcar = "--forcar" in sys.argv
     n = 0
     for item in ARTE:
-        destino = DEST / item["caminho"]
+        destino = (RAIZ / "arte" / "referencias" / Path(item["caminho"]).name) if item.get("referencia") \
+            else DEST / item["caminho"]
         if destino.exists() and not forcar:
             continue
         destino.parent.mkdir(parents=True, exist_ok=True)
-        info = PngInfo()
-        info.add_text("faxineiro:placeholder", "1")  # tools/ajustar_arte.py usa isso para listar o que falta
-        placeholder(item).save(destino, pnginfo=info)
+        # marca "faxineiro:placeholder": tools/ajustar_arte.py usa para listar o que falta
+        img = placeholder(item)
+        if destino.suffix == ".png":
+            info = PngInfo()
+            info.add_text("faxineiro:placeholder", "1")
+            img.save(destino, pnginfo=info)
+        else:
+            exif = Image.Exif()
+            exif[0x010E] = "faxineiro:placeholder"
+            (img if destino.suffix == ".webp" else img.convert("RGB")).save(destino, exif=exif.tobytes())
         n += 1
     print(f"{n} placeholders gerados ({len(ARTE)} imagens na lista)")
 

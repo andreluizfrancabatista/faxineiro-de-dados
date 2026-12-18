@@ -412,18 +412,18 @@ a.cromo-fase:hover { transform: rotate(0) translateY(-3px); }
 body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; }
 body[data-tela="titulo"]::before {
   background: linear-gradient(rgba(243, 230, 201, 0.80), rgba(243, 230, 201, 0.80)),
-              url('/assets/fundos/titulo.png') center / cover no-repeat;
+              url('/assets/fundos/titulo.webp') center / cover no-repeat;
 }
 body[data-tela="mapa"][data-narrativa="clube"]::before,
-body[data-tela="album"][data-narrativa="clube"]::before { background: url('/assets/ui/textura-pagina-clube.png') center / cover no-repeat; }
+body[data-tela="album"][data-narrativa="clube"]::before { background: url('/assets/ui/textura-pagina-clube.webp') center / cover no-repeat; }
 body[data-tela="mapa"][data-narrativa="vega3"]::before,
-body[data-tela="album"][data-narrativa="vega3"]::before { background: url('/assets/ui/textura-pagina-vega3.png') center / cover no-repeat; }
+body[data-tela="album"][data-narrativa="vega3"]::before { background: url('/assets/ui/textura-pagina-vega3.webp') center / cover no-repeat; }
 body[data-tela="fase"][data-narrativa="clube"]::before {
   background: linear-gradient(rgba(243, 230, 201, 0.86), rgba(243, 230, 201, 0.86)),
-              url('/assets/fundos/clube-fase.png') center / cover no-repeat;
+              url('/assets/fundos/clube-fase.webp') center / cover no-repeat;
 }
 body[data-tela="fase"][data-narrativa="vega3"]::before {
   background: linear-gradient(rgba(243, 230, 201, 0.86), rgba(243, 230, 201, 0.86)),
-              url('/assets/fundos/vega3-fase.png') center / cover no-repeat;
+              url('/assets/fundos/vega3-fase.webp') center / cover no-repeat;
 }
 .creditos .logo { max-width: 320px; }

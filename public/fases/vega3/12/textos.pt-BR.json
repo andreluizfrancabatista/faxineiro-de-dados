@@ -31,5 +31,5 @@
     "Revise: drop_duplicates com subset e keep, str.extract para o número do módulo, to_datetime com format=\"mixed\".",
     "Converta antes de filtrar: comparar \"-4,00 mSv\" com zero não funciona enquanto for texto."
   ],
-  "conclusao": "Dados limpos, decisão tomada."
+  "conclusao": "Com as leituras limpas, a resposta apareceu: o M5 tem a menor radiação média e a melhor blindagem da colônia. Nos dados sujos, com módulos escritos de vários jeitos e leituras repetidas, ninguém conseguia comparar os módulos. A tripulação inteira atravessou a tempestade no M5, apertada mas segura. ORBI anotou no diário de bordo: \"dados sujos quase nos mandaram para o módulo errado\"."
 }

@@ -15,6 +15,12 @@ DEST = Path(__file__).resolve().parent.parent / "public" / "assets"
 
 def feita(item):
     """A imagem já tem arte final (existe e não é placeholder)?"""
+    from ajustar_arte import destino_de, eh_placeholder
+    caminho = destino_de(item)
+    return caminho.exists() and not eh_placeholder(caminho)
+
+
+def _feita_antiga(item):
     caminho = DEST / item["caminho"]
     if not caminho.exists():
         return False
@@ -29,9 +35,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 CABECALHO = r'''# Faxineiro de Dados - sprites e arte
 
-Tudo o que precisa ser desenhado para o jogo. Hoje todos os arquivos são **placeholders** (retângulo com o nome
-do arquivo e as dimensões). Para a arte aparecer, basta **substituir o arquivo com o mesmo nome** em
-`public/assets/`. Não é preciso mexer em código.
+Tudo o que foi desenhado para o jogo. Para trocar uma imagem, gere a nova arte e processe com o
+`tools/ajustar_arte.py` (abaixo): ele grava no formato final, com o mesmo nome. Não é preciso mexer em código.
+
+**Formatos finais:** WebP para quase tudo (5 a 10 vezes menor que PNG, com ou sem transparência), PNG para os
+ícones, o favicon e a cantoneira, e JPEG para o card do site. O formato que vem do Gemini não importa: o script
+converte.
+
+**Folhas de referência** ficam em `arte/referencias/`, fora do site e fora do git: elas só servem para anexar
+nas gerações. A pasta `arte/originais/` (os JPEGs já processados) também fica fora do git.
 
 Total: **{total} imagens** ({jogo} usadas no jogo + {refs} folhas de referência de personagens, que não
 aparecem no jogo).

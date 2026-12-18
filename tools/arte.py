@@ -233,3 +233,22 @@ add("card-site.png", 1200, 630, False, "card do site pessoal e imagem de compart
     "a broom), halftone background, and the title \"Faxineiro de Dados\" in condensed sports lettering on the left.")
 add("favicon.png", 64, 64, True, "aba do navegador", "Favicon (vassoura sobre uma figurinha)",
     "Tiny icon: a broom over a sticker card, very simple shapes, thick outline, readable at 16px.")
+
+
+# ---------------------------------------------------------------- formato e destino
+# Formatos finais (o tools/ajustar_arte.py converte o que vier do Gemini):
+#   - WebP para quase tudo: 5 a 10 vezes menor que PNG, com ou sem transparência;
+#   - PNG para ícones, favicon e cantoneira (pequenos e nítidos);
+#   - JPEG para o card do site (imagem de compartilhamento: redes sociais leem melhor JPEG).
+# Folhas de referência não aparecem no jogo: ficam em arte/referencias/ (fora do git e do site).
+def _formato(caminho):
+    if caminho.startswith("icones/") or caminho in ("favicon.png", "ui/cantoneira.png"):
+        return "png"
+    if caminho == "card-site.png":
+        return "jpg"
+    return "webp"
+
+
+for _item in ARTE:
+    _item["referencia"] = "referencia" in _item["caminho"]
+    _item["caminho"] = _item["caminho"].rsplit(".", 1)[0] + "." + ("png" if _item["referencia"] else _formato(_item["caminho"]))

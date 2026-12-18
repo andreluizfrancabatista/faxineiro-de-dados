@@ -10,7 +10,7 @@ body {
   margin: 0; padding: 2rem 1rem 3rem; color: var(--tinta); line-height: 1.6;
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
   background-color: var(--papel);
-  background: var(--papel) url('../assets/ui/textura-pagina-clube.png') center / cover fixed no-repeat;
+  background: var(--papel) url('../assets/ui/textura-pagina-clube.webp') center / cover fixed no-repeat;
 }
 .legal {
   position: relative; max-width: 820px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem);

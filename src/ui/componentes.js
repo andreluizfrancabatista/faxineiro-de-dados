@@ -23,7 +23,7 @@ export function retrato(quem, expressao, narr, classe = '') {
   const id = idPersonagem(quem, narr);
   const lista = EXPRESSOES[id] || ['neutro', 'comemorando'];
   const e = lista.includes(expressao) ? expressao : 'neutro';
-  return imagem(`assets/personagens/${id}-${e}.png`, t(`personagens.${id}`), ['retrato', classe].join(' '));
+  return imagem(`assets/personagens/${id}-${e}.webp`, t(`personagens.${id}`), ['retrato', classe].join(' '));
 }
 
 /** Uma fala da história: retrato num cromo + balão. */
@@ -45,8 +45,8 @@ export function figurinha(fig, colada, { grande = false } = {}) {
   }
   return h('figure', { class: ['figurinha', 'colada', brilhante ? 'brilhante' : '', grande ? 'grande' : ''] },
     h('div', { class: 'figurinha-arte' },
-      imagem(`assets/figurinhas/${fig.id}.png`, t(`figurinhas.${fig.id}`)),
-      imagem(`assets/ui/${brilhante ? 'moldura-brilhante' : 'moldura-figurinha'}.png`, '', 'moldura'),
+      imagem(`assets/figurinhas/${fig.id}.webp`, t(`figurinhas.${fig.id}`)),
+      imagem(`assets/ui/${brilhante ? 'moldura-brilhante' : 'moldura-figurinha'}.webp`, '', 'moldura'),
       brilhante ? h('span', { class: 'foil', 'aria-hidden': 'true' }) : null),
     h('figcaption', {}, h('span', { class: 'numero' }, String(fig.numero)), ' ', t(`figurinhas.${fig.id}`),
       brilhante ? h('em', {}, ` (${t('album.brilhante')})`) : null));
@@ -74,7 +74,7 @@ export function carregamento({ compacto = false } = {}) {
     ...Array.from({ length: 8 }, () => h('span', { class: 'slot' })));
   const el = h('section', { class: ['carregamento', compacto ? 'compacto' : ''], 'aria-live': 'polite' },
     h('div', { class: 'pacote-anim', 'aria-hidden': 'true' },
-      imagem('assets/ui/pacotinho.png', '', 'pacote'),
+      imagem('assets/ui/pacotinho.webp', '', 'pacote'),
       h('span', { class: 'voando v1' }), h('span', { class: 'voando v2' }), h('span', { class: 'voando v3' })),
     h('div', { class: 'carregamento-texto' },
       h('h2', {}, t('carregamento.titulo')),

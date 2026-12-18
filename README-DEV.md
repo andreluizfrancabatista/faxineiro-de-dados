@@ -83,10 +83,11 @@ faxineiro-de-dados/
 │  ├─ fases/<narrativa>/<nn>/  fase.json, textos.pt-BR.json, dados-*.csv, esperado-*.json
 │  ├─ py/faxina/               executor.py, validador.py, jogo.py (rodam no Pyodide)
 │  ├─ pyodide/<versão>/        NÃO versionado: baixado por tools/baixar_pyodide.py
-│  ├─ assets/                  arte do jogo (PNG; veja SPRITES.md)
+│  ├─ assets/                  arte do jogo (WebP; PNG nos ícones; veja SPRITES.md)
 │  ├─ legal/                   política de privacidade e termos de uso
 │  └─ fonts/                   Oswald, Atkinson Hyperlegible, JetBrains Mono (+ licenças OFL)
-├─ arte/                       entrada/ (JPEGs do Gemini a processar) e originais/ (já processados)
+├─ arte/                       JPEGs do Gemini a processar (entrada/, novas/...); originais/ e
+│                              referencias/ ficam fora do git (.gitignore)
 ├─ tools/
 │  ├─ gerar_datasets.py        gera os CSVs visíveis e ocultos (semente fixa)
 │  ├─ gerar_esperados.py       roda as soluções de referência e grava os esperados
@@ -456,8 +457,12 @@ cada imagem: [SPRITES.md](SPRITES.md).
 - **Fluxo:** baixe o JPEG do Gemini com o nome final em `arte/entrada/` e rode `python3 tools/ajustar_arte.py`.
   Ele tira o fundo verde (só o ligado às bordas e o verde puro, preservando roupas verdes), encaixa nas
   dimensões finais, grava o PNG em `public/assets/` e move o original para `arte/originais/`. Opções:
-  `--pendentes` (lista o que ainda é placeholder), `--refazer NOME ... [--tolerancia N]`. A pasta `arte/` fica
-  no git, mas não vai para a imagem Docker (`.dockerignore`).
+  `--pendentes` (lista o que ainda é placeholder), `--refazer NOME ... [--tolerancia N]`. A pasta `arte/` não
+  vai para a imagem Docker (`.dockerignore`); `arte/originais/` e `arte/referencias/` nem vão para o git
+  (`.gitignore`), para o repositório não crescer. Os originais antigos continuam no histórico do git: para
+  recuperar um, `git log --all -- arte/originais/NOME.jpeg` e `git checkout <commit>^ -- arte/originais/NOME.jpeg`.
+- Formatos finais: WebP (quase tudo), PNG (ícones, favicon, cantoneira) e JPEG (card do site), definidos no
+  fim de `tools/arte.py`. Toda a arte do jogo soma cerca de 4,5 MB.
 - A lista de imagens fica em `tools/arte.py` (fonte única). `python tools/gerar_sprites_md.py` regenera a tabela
   do SPRITES.md; `python tools/gerar_placeholders.py` cria só os placeholders que faltam (não sobrescreve a sua
   arte; use `--forcar` para recriar todos).

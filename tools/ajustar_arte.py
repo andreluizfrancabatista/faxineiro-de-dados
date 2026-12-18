@@ -56,6 +56,7 @@ from arte import ARTE  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "public" / "assets"
+REFERENCIAS = RAIZ / "arte" / "referencias"
 ENTRADA = RAIZ / "arte" / "entrada"
 ORIGINAIS = RAIZ / "arte" / "originais"
 # pastas antigas/alternativas que também são lidas (e esvaziadas)
@@ -66,10 +67,19 @@ MARCA_PLACEHOLDER = "faxineiro:placeholder"
 POR_NOME = {Path(a["caminho"]).stem: a for a in ARTE}
 
 
+def destino_de(item):
+    """Onde a imagem final fica: public/assets/... ou, para folhas de referência, arte/referencias/."""
+    if item.get("referencia"):
+        return REFERENCIAS / Path(item["caminho"]).name
+    return DEST / item["caminho"]
+
+
 def eh_placeholder(caminho):
     try:
         with Image.open(caminho) as im:
-            return MARCA_PLACEHOLDER in im.info
+            if MARCA_PLACEHOLDER in im.info:
+                return True
+            return MARCA_PLACEHOLDER in str(im.getexif().get(0x010E, ""))
     except OSError:
         return True
 
@@ -236,9 +246,19 @@ def processar(img, item, tolerancia):
 
 
 def salvar(img, item):
-    destino = DEST / item["caminho"]
+    destino = destino_de(item)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    img.save(destino, optimize=True)
+    ext = destino.suffix.lower()
+    if ext == ".webp":
+        img.save(destino, "WEBP", quality=85, alpha_quality=90, method=6)
+    elif ext in (".jpg", ".jpeg"):
+        img.convert("RGB").save(destino, "JPEG", quality=85, optimize=True, progressive=True)
+    else:
+        img.save(destino, "PNG", optimize=True)
+    # remove a versão antiga em outro formato (ex.: o .png que virou .webp)
+    for antigo in destino.parent.glob(destino.stem + ".*"):
+        if antigo != destino and antigo.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}:
+            antigo.unlink()
     return destino
 
 
@@ -286,30 +306,40 @@ def refazer(nomes, tolerancia):
 
 
 def ja_em_assets(tolerancia):
-    """PNGs colocados direto em public/assets/ (ex.: saídos do Canva) fora do tamanho."""
+    """
+    Imagens colocadas direto em public/assets/ (ex.: PNG saído do Canva): ajusta o
+    tamanho e converte para o formato final (ex.: .png -> .webp). Folhas de
+    referência que estejam em public/ vão para arte/referencias/.
+    """
     feitos = []
     for item in ARTE:
-        caminho = DEST / item["caminho"]
-        if not caminho.exists() or "referencia" in item["caminho"]:
-            continue
-        with Image.open(caminho) as im:
-            im.load()
-            if im.size == (item["largura"], item["altura"]):
+        final = destino_de(item)
+        pasta_publica = DEST / Path(item["caminho"]).parent
+        candidatos = [p for p in pasta_publica.glob(Path(item["caminho"]).stem + ".*")
+                      if p.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}]
+        for atual in candidatos:
+            if atual == final:
+                with Image.open(atual) as im:
+                    if im.size == (item["largura"], item["altura"]) or item.get("referencia"):
+                        continue
+            if eh_placeholder(atual) and atual != final:
+                atual.unlink()          # placeholder no formato antigo: só apaga
                 continue
-            img = processar(im, item, tolerancia)
-        salvar(img, item)
-        feitos.append(caminho.relative_to(RAIZ))
-    # originais em JPEG deixados por engano dentro de public/assets/
-    for arq in DEST.rglob("*"):
-        if arq.suffix.lower() in {".jpg", ".jpeg", ".webp"} and arq.stem in POR_NOME:
-            ORIGINAIS.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(arq), ORIGINAIS / arq.name)
-            print(f"  movido para arte/originais/: {arq.relative_to(RAIZ)}")
+            with Image.open(atual) as im:
+                im.load()
+                img = im if (item.get("referencia") or im.size == (item["largura"], item["altura"])) \
+                    else processar(im, item, tolerancia)
+                if item.get("referencia"):
+                    img = img.convert("RGB")
+            salvar(img, item)
+            if atual.exists() and atual != final:
+                atual.unlink()
+            feitos.append(final.relative_to(RAIZ))
     return feitos
 
 
 def pendentes():
-    return [a for a in ARTE if not (DEST / a["caminho"]).exists() or eh_placeholder(DEST / a["caminho"])]
+    return [a for a in ARTE if not destino_de(a).exists() or eh_placeholder(destino_de(a))]
 
 
 def main():

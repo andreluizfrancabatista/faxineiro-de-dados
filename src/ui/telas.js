@@ -68,7 +68,7 @@ export function telaTitulo(raiz, irPara) {
   });
   raiz.replaceChildren(pagina('tela-titulo',
     h('header', { class: 'titulo-topo' },
-      imagem('assets/logo.png', t('meta.titulo'), 'logo'),
+      imagem('assets/logo.webp', t('meta.titulo'), 'logo'),
       h('h1', { class: 'sr-only' }, t('meta.titulo')),
       h('p', { class: 'subtitulo' }, t('titulo.subtitulo')),
       h('p', { class: 'sobre' }, t('titulo.sobre'))),
@@ -186,9 +186,9 @@ export function telaFinal(raiz, irPara, narr) {
 /* ================================================================ créditos */
 export function telaCreditos(raiz) {
   raiz.replaceChildren(pagina('tela-creditos',
-    h('div', { class: 'final-fundo', style: 'background-image:url(assets/fundos/creditos.png)' }),
+    h('div', { class: 'final-fundo', style: 'background-image:url(assets/fundos/creditos.webp)' }),
     h('section', { class: 'cromo creditos' },
-      imagem('assets/logo.png', t('meta.titulo'), 'logo'),
+      imagem('assets/logo.webp', t('meta.titulo'), 'logo'),
       h('h1', {}, t('creditos.titulo')),
       ...['autor', 'serie', 'dados', 'tecnologia', 'apoio', 'licenca'].map((k) => h('p', {}, t(`creditos.${k}`))),
       h('p', {}, h('a', { href: URL_REPOSITORIO, target: '_blank', rel: 'noopener' }, t('creditos.codigo')), ' · ',

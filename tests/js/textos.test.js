@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { traduzirErro } from '../../src/motor/traducao-erros.js';
 
 const raiz = new URL('../../', import.meta.url);
@@ -47,5 +47,16 @@ test('figurinhas numeradas 1..36 na ordem em que aparecem nas páginas do álbum
     const porId = Object.fromEntries(n.figurinhas.map((f) => [f.id, f.numero]));
     const ordem = n.paginas.flat().map((id) => porId[id]);
     assert.deepEqual(ordem, Array.from({ length: n.figurinhas.length }, (_, i) => i + 1));
+  }
+});
+
+test('toda imagem citada no código e no índice existe em public/', () => {
+  const arquivos = ['src/ui/componentes.js', 'src/ui/telas.js', 'src/ui/tela-resultado.js', 'src/css/estilo.css',
+    'index.html', 'public/fases/indice.json', 'public/legal/legal.css'];
+  for (const a of arquivos) {
+    const txt = readFileSync(new URL(a, raiz), 'utf8');
+    for (const [m] of txt.matchAll(/assets\/[A-Za-z0-9_/.-]+\.(png|webp|jpg)/g)) {
+      assert.ok(existsSync(new URL('public/' + m, raiz)), `${a}: ${m}`);
+    }
   }
 });

@@ -150,7 +150,7 @@ mês que vem. Vale discutir isso com a turma: é exatamente o que acontece num p
   ao fechá-la.
 - Para continuar em outro computador, o aluno usa **Exportar progresso** (gera um código de texto) e depois
   **Importar progresso** no outro computador.
-- O primeiro acesso baixa o Python e o pandas (cerca de 14 MB). Num laboratório com muitos alunos e internet
+- O primeiro acesso baixa o Python e o pandas (cerca de 15 MB com as imagens da tela inicial). Num laboratório com muitos alunos e internet
   fraca, peça que abram o jogo alguns minutos antes. Nos acessos seguintes, os arquivos já estão no navegador.
 
 ---
@@ -191,10 +191,11 @@ Enquanto não há painel do professor, o acompanhamento é feito com o próprio 
 ## Requisitos
 
 - Navegador moderno com WebAssembly e Web Workers (Chrome, Edge, Firefox ou Safari dos últimos anos).
-- **Primeiro acesso mais pesado:** cerca de 14 MB (o Python e o pandas compilados para o navegador, com o
-  Pyodide). Numa conexão de 10 Mbit/s, de 15 a 25 segundos até o motor ficar pronto; numa conexão rápida, menos
-  de 10 segundos. O download começa já na tela de título, enquanto o aluno escolhe a narrativa. Nos acessos
-  seguintes, os arquivos vêm do cache do navegador e o motor fica pronto em poucos segundos.
+- **Primeiro acesso mais pesado:** cerca de 15 MB: o Python e o pandas compilados para o navegador (Pyodide,
+  ~14 MB) e as imagens da tela inicial (~0,6 MB). Numa conexão de 10 Mbit/s, de 15 a 25 segundos até o motor
+  ficar pronto; numa conexão rápida, menos de 10 segundos. O download começa já na tela de título, enquanto o
+  aluno escolhe a narrativa. As outras imagens (cerca de 4 MB no total) são baixadas aos poucos, conforme as
+  telas abrem. Nos acessos seguintes, tudo vem do cache do navegador e o motor fica pronto em poucos segundos.
 - Algumas centenas de MB de memória livre no navegador (computadores de laboratório com 4 GB de RAM dão conta).
 
 ## Limitações
